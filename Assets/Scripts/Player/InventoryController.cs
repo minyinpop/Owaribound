@@ -105,6 +105,10 @@ namespace Player
         public void SetOpen(bool open)
         {
             if (IsOpen == open) return;
+            
+            if (!open)
+                DropHeld();
+            
             IsOpen = open;
             OnOpenChanged?.Invoke(open);
         }
