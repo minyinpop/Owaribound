@@ -1,6 +1,7 @@
 using System;
 using Inventory;
 using Inventory.Data;
+using Item.Configs;
 using Player.Interaction;
 using UnityEngine;
 using World;
@@ -127,16 +128,36 @@ namespace Player
         public void DropHeld()
         {
             if (!IsHolding) return;
-
-            var origin = transform.position + Vector3.up;
-            var dir = Mathf.Sign(cursorController.MouseWorldPos.x - origin.x);
-
-            var drop = dropSystem.Spawn(heldSlot.itemConfig, heldSlot.count, origin);
-            drop.Rig.linearVelocity = new Vector2(dir, .5f) * throwForce;
-            drop.SetPickupDelay(throwPickupDelay);
-
+            
+            Throw(heldSlot.itemConfig, heldSlot.count);
             heldSlot = ItemSlotData.Empty;
             OnHeldChanged?.Invoke();
+        }
+
+        public void GiveToHeld(ItemConfig item, int count)
+        {
+            if (IsHolding)
+            {
+                Throw(item, count);
+                return;
+            }
+
+            heldSlot = new ItemSlotData
+            {
+                itemConfig = item,
+                count = count
+            };
+            OnHeldChanged?.Invoke();
+        }
+
+        private void Throw(ItemConfig item, int count)
+        {
+            var origin = transform.position + Vector3.up;
+            var dir = Mathf.Sign(cursorController.MouseWorldPos.x - origin.x);
+            
+            var drop = dropSystem.Spawn(item, count, origin);
+            drop.Rig.linearVelocity = new Vector2(dir, .5f) * throwForce;
+            drop.SetPickupDelay(throwPickupDelay);
         }
 
         public void RightClickSlot(int index)

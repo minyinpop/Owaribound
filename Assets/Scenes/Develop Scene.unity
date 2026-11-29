@@ -626,6 +626,7 @@ GameObject:
   - component: {fileID: 238487996}
   - component: {fileID: 238488000}
   - component: {fileID: 238487999}
+  - component: {fileID: 238488001}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -917,6 +918,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.Cursor.MiningController
   worldSystem: {fileID: 288021478}
   miningPower: 1
+--- !u!114 &238488001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238487988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00de6fa6ea3d4510bdf201527f178473, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.CraftController
+  recipes:
+  - {fileID: 11400000, guid: 4d952157f5e654442803f33db8bae0a0, type: 2}
 --- !u!1001 &285955298
 PrefabInstance:
   m_ObjectHideFlags: 0
