@@ -31,7 +31,7 @@ namespace Inventory
             
             for (var i = 0; i < slots.Length && count > 0; i++)
             {
-                if (slots[i].itemConfig != item || slots[i].count >= item.MaxStack)
+                if (slots[i].item != item || slots[i].count >= item.MaxStack)
                     continue;
 
                 var add = Math.Min(count, item.MaxStack - slots[i].count);
@@ -46,7 +46,7 @@ namespace Inventory
                     continue;
 
                 var add = Math.Min(count, item.MaxStack);
-                slots[i] = new ItemSlotData { itemConfig = item, count = add };
+                slots[i] = new ItemSlotData { item = item, count = add };
                 count -= add;
                 OnSlotChanged?.Invoke(i);
             }
@@ -70,7 +70,7 @@ namespace Inventory
 
             for (var i = slots.Length - 1; i >= 0 && count > 0; i--)
             {
-                if (slots[i].itemConfig != item)
+                if (slots[i].item != item)
                     continue;
 
                 var remove = Math.Min(count, slots[i].count);
@@ -116,7 +116,7 @@ namespace Inventory
         {
             var total = 0;
             foreach (var slot in slots)
-                if (slot.itemConfig == item)
+                if (slot.item == item)
                     total += slot.count;
             return total;
         }
@@ -144,9 +144,9 @@ namespace Inventory
                 slot = heldItem;
                 heldItem = ItemSlotData.Empty;
             }
-            else if (slot.itemConfig == heldItem.itemConfig)
+            else if (slot.item == heldItem.item)
             {
-                var space = slot.itemConfig.MaxStack - slot.count;
+                var space = slot.item.MaxStack - slot.count;
                 var move = Math.Min(space, heldItem.count);
                 slot.count += move;
                 heldItem.count -= move;
@@ -180,7 +180,7 @@ namespace Inventory
 
                 heldItem = new ItemSlotData
                 {
-                    itemConfig = slot.itemConfig,
+                    item = slot.item,
                     count = 1
                 };
                 slot.count--;
@@ -191,12 +191,12 @@ namespace Inventory
             {
                 slot = new ItemSlotData
                 {
-                    itemConfig = heldItem.itemConfig,
+                    item = heldItem.item,
                     count = 1
                 };
                 heldItem.count--;
             }
-            else if (slot.itemConfig == heldItem.itemConfig && slot.count < slot.itemConfig.MaxStack)
+            else if (slot.item == heldItem.item && slot.count < slot.item.MaxStack)
             {
                 slot.count++;
                 heldItem.count--;

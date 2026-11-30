@@ -40,7 +40,7 @@ namespace UI.Inventory
                 return;
             }
 
-            itemImage.sprite = slotData.itemConfig.Icon;
+            itemImage.sprite = slotData.item.Icon;
             itemImage.gameObject.SetActive(true);
             
             itemAmount.text = slotData.count.ToString();

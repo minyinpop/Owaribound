@@ -1,15 +1,16 @@
 using Item.Configs;
+using UnityEngine.Serialization;
 
 namespace Inventory.Data
 {
     [System.Serializable]
     public struct ItemSlotData
     {
-        public ItemConfig itemConfig;
+        public ItemConfig item;
         
         public int count;
 
-        public bool IsEmpty => itemConfig == null || count <= 0;
+        public bool IsEmpty => item == null || count <= 0;
 
         public static readonly ItemSlotData Empty;
     }

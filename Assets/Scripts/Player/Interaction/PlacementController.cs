@@ -41,7 +41,7 @@ namespace Player.Interaction
             if (Time.time < nextPlaceTime) return;
 
             var cell = cursorController.Cell;
-            var block = inventoryController.SelectedSlot.itemConfig.PlaceBlock;
+            var block = inventoryController.SelectedSlot.item.PlaceBlock;
 
             var placed = false;
             

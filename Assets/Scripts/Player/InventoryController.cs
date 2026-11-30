@@ -40,7 +40,7 @@ namespace Player
         
         // ================================
         
-        public bool IsHoldingPlaceable => !SelectedSlot.IsEmpty && SelectedSlot.itemConfig.CanPlace;
+        public bool IsHoldingPlaceable => !SelectedSlot.IsEmpty && SelectedSlot.item.CanPlace;
         public bool IsOpen { get; private set; }
         public bool IsHolding => !heldSlot.IsEmpty;
         
@@ -89,6 +89,10 @@ namespace Player
             playerCo.Input.OnInventoryToggled -= ToggleOpen;
         }
 
+        /// <summary>
+        /// 處理點擊數字鍵時，選擇格子的邏輯
+        /// </summary>
+        /// <param name="index"> 格子的索引 </param>
         public void Select(int index)
         {
             if (index < 0) return;
@@ -98,11 +102,19 @@ namespace Player
             OnSelectedChanged?.Invoke(SelectedIndex);
         }
 
+        /// <summary>
+        /// 處裡滾動滾輪時，選擇格子的邏輯
+        /// </summary>
+        /// <param name="direction"> 滾動的方向 </param>
         private void Scroll(int direction)
         {
             Select((SelectedIndex + direction + HotbarSize) % HotbarSize);
         }
 
+        /// <summary>
+        /// 設置背包面板的開啟與關閉
+        /// </summary>
+        /// <param name="open"> 開關狀態 </param>
         public void SetOpen(bool open)
         {
             if (IsOpen == open) return;
@@ -114,42 +126,82 @@ namespace Player
             OnOpenChanged?.Invoke(open);
         }
 
+        /// <summary>
+        /// 觸發背包的開啟與關閉（反轉）
+        /// </summary>
         private void ToggleOpen()
         {
             SetOpen(!IsOpen);
         }
 
+        /// <summary>
+        /// 處理點擊格子後的事件
+        /// </summary>
+        /// <param name="index"> 格子的索引 </param>
         public void ClickSlot(int index)
         {
             InventorySystem.ClickSlot(index, ref heldSlot);
             OnHeldChanged?.Invoke();
         }
 
+        /// <summary>
+        /// 丟棄手上的物品
+        /// </summary>
         public void DropHeld()
         {
             if (!IsHolding) return;
             
-            Throw(heldSlot.itemConfig, heldSlot.count);
+            Throw(heldSlot.item, heldSlot.count);
             heldSlot = ItemSlotData.Empty;
             OnHeldChanged?.Invoke();
         }
-
+        
+        /// <summary>
+        /// 把物品給添加到手上，如果兩邊物品不能疊加，則會丟棄正在拖曳中的物品
+        /// </summary>
+        /// <param name="item"> 要添加的物品 </param>
+        /// <param name="count"> 要添加的數量 </param>
         public void GiveToHeld(ItemConfig item, int count)
         {
-            if (IsHolding)
+            if (CanReceiveToHeld(item, count))
             {
                 Throw(item, count);
                 return;
             }
 
-            heldSlot = new ItemSlotData
+            if (IsHolding)
             {
-                itemConfig = item,
-                count = count
-            };
+                heldSlot.count += count;
+            }
+            else
+            {
+                heldSlot = new ItemSlotData
+                {
+                    item = item,
+                    count = count
+                };
+            }
+
             OnHeldChanged?.Invoke();
         }
+        
+        /// <summary>
+        /// 判斷是否可以添加物品到手上
+        /// </summary>
+        /// <param name="item"> 要添加的物品 </param>
+        /// <param name="count"> 要添加的數量 </param>
+        /// <returns> 回傳是否添加成功 </returns>
+        public bool CanReceiveToHeld(ItemConfig item, int count)
+        {
+            if (!IsHolding) return true;
+            return heldSlot.item == item && heldSlot.count + count <= item.MaxStack;
+        }
 
+        /// <summary>
+        /// 丟去物品到地上
+        /// </summary>
+        /// <param name="item"> 要被丟棄的物品 </param>
+        /// <param name="count"> 要被丟棄的數量 </param>
         private void Throw(ItemConfig item, int count)
         {
             var origin = transform.position + Vector3.up;
@@ -159,7 +211,11 @@ namespace Player
             drop.Rig.linearVelocity = new Vector2(dir, .5f) * throwForce;
             drop.SetPickupDelay(throwPickupDelay);
         }
-
+        
+        /// <summary>
+        /// 當手上有物品並右鍵格子的時候，就會觸發這個方法
+        /// </summary>
+        /// <param name="index"> 格子的索引 </param>
         public void RightClickSlot(int index)
         {
             InventorySystem.RightClickSlot(index, ref heldSlot);

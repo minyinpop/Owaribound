@@ -50,7 +50,7 @@ namespace UI.Inventory
             itemAmount.gameObject.SetActive(show && held.count > 1);
             if (!show) return;
 
-            itemImage.sprite = held.itemConfig.Icon;
+            itemImage.sprite = held.item.Icon;
             itemAmount.text = held.count.ToString();
         }
     }

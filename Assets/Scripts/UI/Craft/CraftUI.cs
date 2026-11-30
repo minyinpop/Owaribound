@@ -71,7 +71,7 @@ namespace UI.Craft
                 
                 recipeSlotUIs[i].Refresh(new ItemSlotData
                 {
-                    itemConfig = craftable[i].ResultItem,
+                    item = craftable[i].ResultItem,
                     count = craftable[i].ResultCount
                 });
             }
@@ -81,10 +81,12 @@ namespace UI.Craft
         {
             if (button != PointerEventData.InputButton.Left) return;
             if (!inventoryController.IsOpen) return;
-            if (inventoryController.IsHolding) return;
             if (index >= craftController.Craftable.Count) return;
+
+            var recipe = craftController.Craftable[index];
+            if (!inventoryController.CanReceiveToHeld(recipe.ResultItem, recipe.ResultCount)) return;
             
-            craftController.Craft(craftController.Craftable[index]);
+            craftController.Craft(recipe);
         }
     }
 }
