@@ -47,6 +47,9 @@ TagManager:
   - name: Wall Crack
     uniqueID: 3473439629
     locked: 0
+  - name: Tree
+    uniqueID: 2483509607
+    locked: 0
   - name: Player
     uniqueID: 1252974933
     locked: 0
