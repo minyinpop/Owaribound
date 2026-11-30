@@ -11,7 +11,7 @@ namespace Player
     public sealed class CraftController : MonoBehaviour
     {
         [field: Header("配方設定")]
-        [field: SerializeField] private List<RecipeConfig> recipes;
+        [field: SerializeField] private List<RecipeConfig> recipes = new();
         
         // ================================
 
@@ -48,8 +48,6 @@ namespace Player
         {
             if (!isDirty) return;
             isDirty = false;
-            
-            Debug.Log($"可合成：{craftable.Count}");
             
             craftSystem.GetCraftable(craftable);
             OnCraftableChanged?.Invoke();

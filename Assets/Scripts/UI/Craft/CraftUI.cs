@@ -1,7 +1,6 @@
 using Inventory.Data;
 using Player;
 using UI.Inventory;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
