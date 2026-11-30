@@ -36,12 +36,11 @@ namespace World.Configs.Tree
         [field: Tooltip("樹幹的貼圖")]
         public Sprite sprite;
         
+        [field: Min(1)]
+        [field: Tooltip("樹幹總共幾格高")]
+        public float height;
+        
         [field: Tooltip("樹冠的連接位置")]
         public Vector2 canopyAnchor;
-        
-        /// <summary>
-        /// 樹幹的總高度
-        /// </summary>
-        public int Height => Mathf.RoundToInt(canopyAnchor.y);
     }
 }

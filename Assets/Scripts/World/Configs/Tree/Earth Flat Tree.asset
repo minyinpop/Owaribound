@@ -14,11 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Tree.TreeConfig
   trunks:
   - sprite: {fileID: 21300000, guid: 26def735c4d95cf4c94efe76d7a331f8, type: 3}
+    height: 7.5
     canopyAnchor: {x: -1, y: 7.5}
   - sprite: {fileID: 21300000, guid: 94de4e2e08fcb1e43bd67c08b8dba151, type: 3}
+    height: 4.5
     canopyAnchor: {x: 1.315, y: 4.5}
   - sprite: {fileID: 21300000, guid: a4b4adbdf1ce40e47ae32dc38454726f, type: 3}
+    height: 5.5
     canopyAnchor: {x: -0.565, y: 5.5}
+  - sprite: {fileID: 21300000, guid: 351348329bcac574e8842deda442dedc, type: 3}
+    height: 5.5
+    canopyAnchor: {x: -0.75, y: 5.5}
   canopies:
   - {fileID: 21300000, guid: e084114a8ae8e504eb3f6549b58092cd, type: 3}
   - {fileID: 21300000, guid: 56f85ff9360490f47b35cc801f97e5dc, type: 3}

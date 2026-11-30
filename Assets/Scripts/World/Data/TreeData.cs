@@ -12,7 +12,7 @@ namespace World.Data
         /// <summary>
         /// 樹幹貼圖的索引
         /// </summary>
-        public int truckIndex;
+        public int trunkIndex;
         
         /// <summary>
         /// 樹冠貼圖的索引

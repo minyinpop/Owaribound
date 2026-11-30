@@ -14,7 +14,7 @@ namespace World.Tree
 
         public void Setup(Trunk trunk, Sprite canopy, bool flip, int height)
         {
-            var isFull = height >= trunk.Height;
+            var isFull = height >= trunk.height;
 
             trunkRenderer.sprite = isFull ? trunk.sprite : CropTrunk(trunk.sprite, height);
 
@@ -25,7 +25,7 @@ namespace World.Tree
                 canopyRenderer.transform.localPosition = trunk.canopyAnchor;
             }
             
-            var t = (float)height / trunk.Height;
+            var t = (float)height / trunk.height;
             var topX = trunk.canopyAnchor.x * t * t;
             var minX = Mathf.Min(0, topX) - TrunkHalfWidth;
             var maxX = Mathf.Max(0, topX) + TrunkHalfWidth;
