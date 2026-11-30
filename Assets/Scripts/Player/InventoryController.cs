@@ -163,7 +163,7 @@ namespace Player
         /// <param name="count"> 要添加的數量 </param>
         public void GiveToHeld(ItemConfig item, int count)
         {
-            if (CanReceiveToHeld(item, count))
+            if (!CanReceiveToHeld(item, count))
             {
                 Throw(item, count);
                 return;
