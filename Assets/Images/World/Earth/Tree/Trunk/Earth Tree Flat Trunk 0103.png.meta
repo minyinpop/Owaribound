@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 46509bafec9a3304d8ebcf3480070e7f
+guid: 7c842960d034736478dcb9bd00e3d800
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8627436746052824765
-    second: Earth Tree Trunk 08_0
+      213: 1569770085819288615
+    second: Earth Tree Trunk 01C_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,7 +50,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 7
-  spritePivot: {x: 0.5, y: 0}
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Earth Tree Trunk 08_0
+      name: Earth Tree Trunk 01C_0
       rect:
         serializedVersion: 2
-        x: 28
+        x: 0
         y: 0
-        width: 41
-        height: 104
+        width: 43
+        height: 95
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dbe61aaa200dab770800000000000000
-      internalID: 8627436746052824765
+      spriteID: 72c0b487391f8c510800000000000000
+      internalID: 1569770085819288615
       vertices: []
       indices: 
       edges: []
@@ -128,7 +128,7 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Earth Tree Trunk 08_0: 8627436746052824765
+      Earth Tree Trunk 01C_0: 1569770085819288615
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

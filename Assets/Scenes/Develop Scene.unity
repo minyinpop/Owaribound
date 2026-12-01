@@ -268,7 +268,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 10
+    OrthographicSize: 12
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -1170,6 +1170,7 @@ GameObject:
   - component: {fileID: 288021477}
   - component: {fileID: 288021476}
   - component: {fileID: 288021479}
+  - component: {fileID: 288021480}
   m_Layer: 0
   m_Name: World System
   m_TagString: Untagged
@@ -1231,6 +1232,7 @@ MonoBehaviour:
   worldGenerator: {fileID: 288021477}
   worldDamageSystem: {fileID: 288021476}
   worldItemDropSystem: {fileID: 288021479}
+  worldTreeSystem: {fileID: 288021480}
   worldConfig: {fileID: 11400000, guid: 4011c272991e825418fbedc62123b75d, type: 2}
   blockTilemap: {fileID: 1714780757}
   wallTilemap: {fileID: 72005180}
@@ -1260,6 +1262,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.WorldItemDropSystem
   worldSystem: {fileID: 288021478}
   dropPrefab: {fileID: 419092430948688528, guid: fae728f99e95b1d498c9d3254022e91a, type: 3}
+--- !u!114 &288021480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288021473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ee962af82fc4d7aa4866494afd778d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World.Tree.WorldTreeSystem
+  treePrefab: {fileID: 2291217771759429070, guid: dfe2b407dca0b3d45bc79dfb4b139668, type: 3}
 --- !u!1001 &340264596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2126,7 +2141,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 12
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

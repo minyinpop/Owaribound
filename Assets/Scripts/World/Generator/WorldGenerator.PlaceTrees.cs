@@ -23,10 +23,13 @@ namespace World.Generator
             {
                 if (random.NextDouble() > config.TreeChance) continue;
                 if (!TryGetGrassTop(x, out var groundY)) continue;
-                if (!IsSolid(x - 1, groundY) || !IsSolid(x = 1, groundY)) continue;
+                if (!IsSolid(x - 1, groundY) || !IsSolid(x + 1, groundY)) continue;
 
                 var trunkIndex = random.Next(tree.Trunks.Length);
                 var trunk = tree.Trunks[trunkIndex];
+                
+                if (!IsFlatGround(x, groundY, trunk.rootWidth)) continue;
+                
                 var flip = random.Next(2) == 1;
 
                 var (min, max) = trunk.GetHorizontalRange(trunk.height, flip);
@@ -74,6 +77,18 @@ namespace World.Generator
         {
             return worldSystem.WorldData.InBounds(x, y)
                 && worldSystem.WorldData.Blocks[x, y] != BlockType.Air;
+        }
+
+        private bool IsFlatGround(int x, int groundY, int rootWidth)
+        {
+            var half = rootWidth / 2;
+            for (var dx = -half; dx <= half; dx++)
+            {
+                if (!IsSolid(x + dx, groundY)) return false;
+                if (IsSolid(x + dx, groundY + 1)) return false;
+            }
+
+            return true;
         }
     }
 }

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Earth Wood Log
   m_EditorClassIdentifier: Assembly-CSharp::Item.Configs.ItemConfig
   displayName: "\u6728\u982D"
-  icon: {fileID: 21300000, guid: 984df28c3e240654ebbb2ca992145183, type: 3}
+  icon: {fileID: 21300000, guid: 348d34454778bb444a341e374f7135a3, type: 3}
   maxStack: 64
   placeBlock: {fileID: 0}

@@ -39,6 +39,9 @@ namespace World.Configs.Tree
         [field: Min(1)]
         [field: Tooltip("樹幹總共幾格高")]
         public int height;
+
+        [field: Min(1)]
+        [field: Tooltip("樹根站幾格寬（限用奇數）")] public int rootWidth;
         
         [field: Tooltip("樹冠的連接位置")]
         public Vector2 canopyAnchor;
@@ -59,7 +62,7 @@ namespace World.Configs.Tree
             if (flip) topX = -topX;
 
             return (Mathf.Min(0, topX) - TrunkHalfWidth,
-                    Mathf.Max(0, topX) - TrunkHalfWidth);
+                    Mathf.Max(0, topX) + TrunkHalfWidth);
         }
     }
 }

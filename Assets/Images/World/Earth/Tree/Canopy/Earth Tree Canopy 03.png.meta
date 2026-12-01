@@ -3,8 +3,8 @@ guid: 2b18a253a048fec4887ce72c165a629c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9103927302501600856
-    second: Earth Tree Canopy C_0
+      213: 5733000892845304522
+    second: Earth Tree Canopy 03_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,7 +50,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0.2097}
+  spritePivot: {x: 0.5, y: 0.25}
   spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Earth Tree Canopy C_0
+      name: Earth Tree Canopy 03_0
       rect:
         serializedVersion: 2
-        x: 3
+        x: 0
         y: 0
-        width: 87
-        height: 59
+        width: 51
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8a179616a5a58a180800000000000000
-      internalID: -9103927302501600856
+      spriteID: acaaa03ffe5bf8f40800000000000000
+      internalID: 5733000892845304522
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Earth Tree Canopy C_0: -9103927302501600856
+      Earth Tree Canopy 03_0: 5733000892845304522
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

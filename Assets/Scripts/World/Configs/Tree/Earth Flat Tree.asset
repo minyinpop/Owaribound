@@ -13,18 +13,42 @@ MonoBehaviour:
   m_Name: Earth Flat Tree
   m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Tree.TreeConfig
   trunks:
-  - sprite: {fileID: 21300000, guid: 26def735c4d95cf4c94efe76d7a331f8, type: 3}
-    height: 7.5
-    canopyAnchor: {x: -1, y: 7.5}
-  - sprite: {fileID: 21300000, guid: 94de4e2e08fcb1e43bd67c08b8dba151, type: 3}
-    height: 4.5
-    canopyAnchor: {x: 1.315, y: 4.5}
-  - sprite: {fileID: 21300000, guid: a4b4adbdf1ce40e47ae32dc38454726f, type: 3}
-    height: 5.5
-    canopyAnchor: {x: -0.565, y: 5.5}
-  - sprite: {fileID: 21300000, guid: 351348329bcac574e8842deda442dedc, type: 3}
-    height: 5.5
-    canopyAnchor: {x: -0.75, y: 5.5}
+  - sprite: {fileID: 21300000, guid: 952830ac85bca3a4285df05a244013be, type: 3}
+    height: 4
+    rootWidth: 3
+    canopyAnchor: {x: 0.188, y: 3.812}
+  - sprite: {fileID: 21300000, guid: e2de80010a027904c8a174b481737b51, type: 3}
+    height: 5
+    rootWidth: 3
+    canopyAnchor: {x: 0.25, y: 4.812}
+  - sprite: {fileID: 21300000, guid: 7c842960d034736478dcb9bd00e3d800, type: 3}
+    height: 6
+    rootWidth: 3
+    canopyAnchor: {x: 0.312, y: 5.812}
+  - sprite: {fileID: 21300000, guid: 66ad391f23dcfa14a936e69ed04e2736, type: 3}
+    height: 4
+    rootWidth: 2
+    canopyAnchor: {x: 0.062, y: 4.188}
+  - sprite: {fileID: 21300000, guid: fdbef2e6c074ffa42b421ce31264bd03, type: 3}
+    height: 5
+    rootWidth: 2
+    canopyAnchor: {x: 0.125, y: 5.188}
+  - sprite: {fileID: 21300000, guid: 093cd0627ee219847b689fc14302ed43, type: 3}
+    height: 6
+    rootWidth: 2
+    canopyAnchor: {x: 0.125, y: 6.188}
+  - sprite: {fileID: 21300000, guid: 60de5cf88f76fd64680142cbf5703408, type: 3}
+    height: 4
+    rootWidth: 1
+    canopyAnchor: {x: 0.031, y: 4.125}
+  - sprite: {fileID: 21300000, guid: 1d4932eab3d7e2a4f874fc3158c08902, type: 3}
+    height: 5
+    rootWidth: 1
+    canopyAnchor: {x: -0.031, y: 5.125}
+  - sprite: {fileID: 21300000, guid: b806d7f86ded88048897cfa71bc0f390, type: 3}
+    height: 6
+    rootWidth: 1
+    canopyAnchor: {x: 0.094, y: 6.125}
   canopies:
   - {fileID: 21300000, guid: e084114a8ae8e504eb3f6549b58092cd, type: 3}
   - {fileID: 21300000, guid: 56f85ff9360490f47b35cc801f97e5dc, type: 3}

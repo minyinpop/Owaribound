@@ -7,12 +7,14 @@ using World.Configs.Block;
 using World.Configs.World;
 using World.Data;
 using World.Generator;
+using World.Tree;
 
 namespace World
 {
     [RequireComponent(typeof(WorldGenerator))]
     [RequireComponent(typeof(WorldDamageSystem))]
     [RequireComponent(typeof(WorldItemDropSystem))]
+    [RequireComponent(typeof(WorldTreeSystem))]
     public sealed class WorldSystem : MonoBehaviour
     {
         [field: Header("自身系統")]
@@ -27,6 +29,10 @@ namespace World
         [field: Tooltip("掉落物系統")]
         [field: SerializeField] private WorldItemDropSystem worldItemDropSystem;
                                 public WorldItemDropSystem WorldItemDropSystem => worldItemDropSystem;
+                                
+        [field: Tooltip("樹木系統")]
+        [field: SerializeField] private WorldTreeSystem worldTreeSystem;
+                                public WorldTreeSystem WorldTreeSystem => worldTreeSystem;
         
         // ================================
         
