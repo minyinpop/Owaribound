@@ -1,12 +1,38 @@
+using System.Collections.Generic;
+
 namespace World.Data
 {
     public sealed class WorldData
     {
+        /// <summary>
+        /// 這個世界的總寬度
+        /// </summary>
         public int Width { get; }
+        
+        /// <summary>
+        /// 這個世界的總高度
+        /// </summary>
         public int Height { get; }
-        public BlockType[,] Blocks { get; }   // 整張地圖的資料
+        
+        /// <summary>
+        /// 這個世界所用到的方塊資料
+        /// </summary>
+        public BlockType[,] Blocks { get; }
+        
+        /// <summary>
+        /// 這個世界所用到的牆壁資料
+        /// </summary>
         public WallType[,] Walls { get; }
-        public int[] Surface { get; }     // 每一欄的地表高度
+        
+        /// <summary>
+        /// 這個世界所用到的樹資料
+        /// </summary>
+        public List<TreeData> Trees { get; } = new();
+        
+        /// <summary>
+        /// 每一欄的地表高度
+        /// </summary>
+        public int[] Surface { get; }
 
         public WorldData(int width, int height)
         {

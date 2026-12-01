@@ -8,20 +8,20 @@ namespace World.Generator
         {
             var offset = (float)(rng.NextDouble() * 10000);
 
-            for (var x = 0; x < world.WorldConfig.Width; x++)
+            for (var x = 0; x < worldSystem.WorldConfig.Width; x++)
             {
-                var big   = Mathf.PerlinNoise(offset + x * world.WorldConfig.Frequency, 0f);
-                var small = Mathf.PerlinNoise(offset + x * world.WorldConfig.Frequency * 4f, 100f);
+                var big   = Mathf.PerlinNoise(offset + x * worldSystem.WorldConfig.Frequency, 0f);
+                var small = Mathf.PerlinNoise(offset + x * worldSystem.WorldConfig.Frequency * 4f, 100f);
                 var noise = big * .8f + small * .2f;
 
                 // 離中間越近，起伏越小
-                var dist = Mathf.Abs(x - world.WorldConfig.Width / 2);
-                var t = Mathf.InverseLerp(world.WorldConfig.SpawnFlatRadius,
-                    world.WorldConfig.SpawnFlatRadius + world.WorldConfig.SpawnBlendWidth, dist);
-                var amp = world.WorldConfig.Amplitude * Mathf.Lerp(world.WorldConfig.SpawnFlatness, 1f, t);
+                var dist = Mathf.Abs(x - worldSystem.WorldConfig.Width / 2);
+                var t = Mathf.InverseLerp(worldSystem.WorldConfig.SpawnFlatRadius,
+                    worldSystem.WorldConfig.SpawnFlatRadius + worldSystem.WorldConfig.SpawnBlendWidth, dist);
+                var amp = worldSystem.WorldConfig.Amplitude * Mathf.Lerp(worldSystem.WorldConfig.SpawnFlatness, 1f, t);
 
-                var h = world.WorldConfig.BaseHeight + Mathf.RoundToInt((noise * 2f - 1f) * amp);
-                world.WorldData.Surface[x] = Mathf.Clamp(h, 1, world.WorldConfig.Height - 1);
+                var h = worldSystem.WorldConfig.BaseHeight + Mathf.RoundToInt((noise * 2f - 1f) * amp);
+                worldSystem.WorldData.Surface[x] = Mathf.Clamp(h, 1, worldSystem.WorldConfig.Height - 1);
             }
         }
     }

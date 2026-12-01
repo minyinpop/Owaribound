@@ -25,10 +25,7 @@ namespace World.Tree
                 canopyRenderer.transform.localPosition = trunk.canopyAnchor;
             }
             
-            var t = (float)height / trunk.height;
-            var topX = trunk.canopyAnchor.x * t * t;
-            var minX = Mathf.Min(0, topX) - TrunkHalfWidth;
-            var maxX = Mathf.Max(0, topX) + TrunkHalfWidth;
+            var (minX, maxX) = trunk.GetHorizontalRange(height, false);
             
             var box = GetComponent<BoxCollider2D>();
             box.isTrigger = true;

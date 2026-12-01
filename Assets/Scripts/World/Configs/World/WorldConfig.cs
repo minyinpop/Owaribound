@@ -3,6 +3,7 @@ using World.Configs.Block.Dirt;
 using World.Configs.Block.Grass;
 using World.Configs.Block.Ore;
 using World.Configs.Block.Stone;
+using World.Configs.Tree;
 
 namespace World.Configs.World
 {
@@ -107,5 +108,16 @@ namespace World.Configs.World
         [field: Tooltip("地表往下幾格後才開始產生洞穴")]
         [field: SerializeField] private int caveStartDepth = 16;
                                 public int CaveStartDepth => caveStartDepth;
+                                
+        // ================================
+        
+        [field: Header("樹木參數")]
+        [field: SerializeField] private TreeConfig tree;
+                                public TreeConfig Tree => tree;
+                                
+        [field: Range(0, 1)]
+        [field: Tooltip("每一格草地長樹的機率")]
+        [field: SerializeField] private float treeChance = .3f;
+                                public float TreeChance => treeChance;
     }
 }

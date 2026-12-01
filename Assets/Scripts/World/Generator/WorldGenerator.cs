@@ -5,32 +5,34 @@ namespace World.Generator
     [RequireComponent(typeof(WorldSystem))]
     public sealed partial class WorldGenerator : MonoBehaviour
     {
-        private WorldSystem world;
+        private WorldSystem worldSystem;
 
         private void Awake()
         {
-            world = GetComponent<WorldSystem>();
+            worldSystem = GetComponent<WorldSystem>();
         }
 
         public void Generator()
         {
             RegisterBlockConfigs();
             
-            GenerateSurface(new System.Random(world.WorldSeed));
+            GenerateSurface(new System.Random(worldSystem.WorldSeed));
             
-            FillLayers(new System.Random(world.WorldSeed + 4));
+            FillLayers(new System.Random(worldSystem.WorldSeed + 4));
             
-            CarveCaves(new System.Random(world.WorldSeed + 1));
+            CarveCaves(new System.Random(worldSystem.WorldSeed + 1));
             
-            CarveCaveEntrances(new System.Random(world.WorldSeed + 2));
+            CarveCaveEntrances(new System.Random(worldSystem.WorldSeed + 2));
             
             GrowGrass();
             
-            PlaceOres(new System.Random(world.WorldSeed + 3));
+            PlaceOres(new System.Random(worldSystem.WorldSeed + 3));
+            
+            PlaceTrees(new System.Random(worldSystem.WorldSeed + 5));
 
             Render();
             
-            SpawnPlayer(world.WorldConfig.Width / 2);
+            SpawnPlayer(worldSystem.WorldConfig.Width / 2);
         }
     }
 }

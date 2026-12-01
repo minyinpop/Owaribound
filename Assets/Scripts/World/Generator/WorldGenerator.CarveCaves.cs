@@ -10,18 +10,18 @@ namespace World.Generator
             var offsetX = (float)(rng.NextDouble() * 10000);
             var offsetY = (float)(rng.NextDouble() * 10000);
 
-            for (var x = 0; x < world.WorldConfig.Width; x++)
-            for (var y = 0; y < world.WorldData.Surface[x]; y++)
+            for (var x = 0; x < worldSystem.WorldConfig.Width; x++)
+            for (var y = 0; y < worldSystem.WorldData.Surface[x]; y++)
             {
-                var depth = world.WorldData.Surface[x] - 1 - y;
-                if (depth < world.WorldConfig.CaveStartDepth)
+                var depth = worldSystem.WorldData.Surface[x] - 1 - y;
+                if (depth < worldSystem.WorldConfig.CaveStartDepth)
                     continue; // 太靠近地表，不挖
 
-                var noise = Mathf.PerlinNoise(offsetX + x * world.WorldConfig.CaveScale,
-                    offsetY + y * world.WorldConfig.CaveScale);
+                var noise = Mathf.PerlinNoise(offsetX + x * worldSystem.WorldConfig.CaveScale,
+                    offsetY + y * worldSystem.WorldConfig.CaveScale);
 
-                if (noise > world.WorldConfig.CaveThreshold)
-                    world.WorldData.Blocks[x, y] = BlockType.Air;
+                if (noise > worldSystem.WorldConfig.CaveThreshold)
+                    worldSystem.WorldData.Blocks[x, y] = BlockType.Air;
             }
         }
     }

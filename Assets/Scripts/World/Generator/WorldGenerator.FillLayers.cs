@@ -9,28 +9,28 @@ namespace World.Generator
         {
             var offset = (float)(random.NextDouble() * 10000);
 
-            for (var x = 0; x < world.WorldConfig.Width; x++)
+            for (var x = 0; x < worldSystem.WorldConfig.Width; x++)
             {
-                var noise = Mathf.PerlinNoise(offset + x * world.WorldConfig.DirtFrequency, 0);
-                var dirtDepth = Mathf.RoundToInt(Mathf.Lerp(world.WorldConfig.DirtDepthRange.x,
-                                                                 world.WorldConfig.DirtDepthRange.y, noise));
+                var noise = Mathf.PerlinNoise(offset + x * worldSystem.WorldConfig.DirtFrequency, 0);
+                var dirtDepth = Mathf.RoundToInt(Mathf.Lerp(worldSystem.WorldConfig.DirtDepthRange.x,
+                                                                 worldSystem.WorldConfig.DirtDepthRange.y, noise));
                 
-                for (var y = 0; y < world.WorldData.Surface[x]; y++)
+                for (var y = 0; y < worldSystem.WorldData.Surface[x]; y++)
                 {
-                    var depth = world.WorldData.Surface[x] - 1 - y;
+                    var depth = worldSystem.WorldData.Surface[x] - 1 - y;
                     var isSoil = depth < dirtDepth;
                     
-                    world.WorldData.Blocks[x, y] = isSoil ? BlockType.Dirt : BlockType.Stone;
+                    worldSystem.WorldData.Blocks[x, y] = isSoil ? BlockType.Dirt : BlockType.Stone;
                     if (depth == 0)
                     {
-                        world.WorldData.Walls[x, y] = WallType.Grass;
+                        worldSystem.WorldData.Walls[x, y] = WallType.Grass;
                     }
                     else
                     {
                         if (isSoil)
-                            world.WorldData.Walls[x, y] = WallType.Dirt;
+                            worldSystem.WorldData.Walls[x, y] = WallType.Dirt;
                         else
-                            world.WorldData.Walls[x, y] = WallType.Stone;
+                            worldSystem.WorldData.Walls[x, y] = WallType.Stone;
                     }
                 }
             }

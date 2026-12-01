@@ -38,9 +38,28 @@ namespace World.Configs.Tree
         
         [field: Min(1)]
         [field: Tooltip("樹幹總共幾格高")]
-        public float height;
+        public int height;
         
         [field: Tooltip("樹冠的連接位置")]
         public Vector2 canopyAnchor;
+        
+        [field: Tooltip("樹幹根部寬度的一半")]
+        public const float TrunkHalfWidth = .4f;
+
+        /// <summary>
+        /// 從樹根中心獲取樹幹的左右範圍（單位：格）
+        /// </summary>
+        /// <param name="currentHeight"> 樹幹現在的寬度 </param>
+        /// <param name="flip"> 是否有翻轉 </param>
+        /// <returns></returns>
+        public (float min, float max) GetHorizontalRange(int currentHeight, bool flip)
+        {
+            var t = (float)currentHeight / height;
+            var topX = canopyAnchor.x * t * t;
+            if (flip) topX = -topX;
+
+            return (Mathf.Min(0, topX) - TrunkHalfWidth,
+                    Mathf.Max(0, topX) - TrunkHalfWidth);
+        }
     }
 }

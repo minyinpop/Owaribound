@@ -6,15 +6,15 @@ namespace World.Generator
     {
         private void GrowGrass()
         {
-            for (var x = 0; x < world.WorldConfig.Width; x++)
-            for (var y = world.WorldData.Surface[x] - 1; y >= 0; y--)
+            for (var x = 0; x < worldSystem.WorldConfig.Width; x++)
+            for (var y = worldSystem.WorldData.Surface[x] - 1; y >= 0; y--)
             {
-                var block = world.WorldData.Blocks[x, y];
+                var block = worldSystem.WorldData.Blocks[x, y];
                 
                 if (block == BlockType.Air) continue;
 
                 if (block == BlockType.Dirt)
-                    world.WorldData.Blocks[x, y] = BlockType.Grass;
+                    worldSystem.WorldData.Blocks[x, y] = BlockType.Grass;
                 break;
             }
         }

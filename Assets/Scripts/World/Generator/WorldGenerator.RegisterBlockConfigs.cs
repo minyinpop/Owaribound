@@ -6,21 +6,21 @@ namespace World.Generator
     {
         private void RegisterBlockConfigs()
         {
-            world.BlockConfigs.Clear();
-            world.WallConfigs.Clear();
+            worldSystem.BlockConfigs.Clear();
+            worldSystem.WallConfigs.Clear();
 
-            Register(world.WorldConfig.Grass);
-            Register(world.WorldConfig.Dirt);
-            Register(world.WorldConfig.Stone);
-            foreach (var ore in world.WorldConfig.Ores)
+            Register(worldSystem.WorldConfig.Grass);
+            Register(worldSystem.WorldConfig.Dirt);
+            Register(worldSystem.WorldConfig.Stone);
+            foreach (var ore in worldSystem.WorldConfig.Ores)
                 Register(ore);
         }
 
         private void Register(BlockConfig blockConfig)
         {
             // 用索引子 [] 而不是 Add，重複登記時會覆蓋，不會報錯
-            world.BlockConfigs[blockConfig.BlockType] = blockConfig;
-            world.WallConfigs[blockConfig.WallType]   = blockConfig;
+            worldSystem.BlockConfigs[blockConfig.BlockType] = blockConfig;
+            worldSystem.WallConfigs[blockConfig.WallType]   = blockConfig;
         }
     }
 }
