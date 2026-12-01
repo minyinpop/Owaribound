@@ -27,15 +27,15 @@ MonoBehaviour:
     canopyAnchor: {x: 0.312, y: 5.812}
   - sprite: {fileID: 21300000, guid: 66ad391f23dcfa14a936e69ed04e2736, type: 3}
     height: 4
-    rootWidth: 2
+    rootWidth: 3
     canopyAnchor: {x: 0.062, y: 4.188}
   - sprite: {fileID: 21300000, guid: fdbef2e6c074ffa42b421ce31264bd03, type: 3}
     height: 5
-    rootWidth: 2
+    rootWidth: 3
     canopyAnchor: {x: 0.125, y: 5.188}
   - sprite: {fileID: 21300000, guid: 093cd0627ee219847b689fc14302ed43, type: 3}
     height: 6
-    rootWidth: 2
+    rootWidth: 3
     canopyAnchor: {x: 0.125, y: 6.188}
   - sprite: {fileID: 21300000, guid: 60de5cf88f76fd64680142cbf5703408, type: 3}
     height: 4

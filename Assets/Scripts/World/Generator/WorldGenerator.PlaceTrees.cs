@@ -23,7 +23,6 @@ namespace World.Generator
             {
                 if (random.NextDouble() > config.TreeChance) continue;
                 if (!TryGetGrassTop(x, out var groundY)) continue;
-                if (!IsSolid(x - 1, groundY) || !IsSolid(x + 1, groundY)) continue;
 
                 var trunkIndex = random.Next(tree.Trunks.Length);
                 var trunk = tree.Trunks[trunkIndex];
