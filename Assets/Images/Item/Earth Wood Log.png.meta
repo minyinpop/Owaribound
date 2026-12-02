@@ -3,8 +3,8 @@ guid: 348d34454778bb444a341e374f7135a3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8818562520211895591
-    second: Item Wood Log_0
+      213: 168085854909515176
+    second: Earth Wood Log_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Item Wood Log_0
+      name: Earth Wood Log_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
-        width: 15
-        height: 14
+        y: 0
+        width: 13
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 725bdcea3e3d16a70800000000000000
-      internalID: 8818562520211895591
+      spriteID: 8a546a9c139255200800000000000000
+      internalID: 168085854909515176
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Item Wood Log_0: 8818562520211895591
+      Earth Wood Log_0: 168085854909515176
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
