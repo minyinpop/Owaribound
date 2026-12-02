@@ -77,8 +77,9 @@ namespace World
         /// 對樹造成傷害
         /// </summary>
         /// <param name="root"> 樹的根部的位置 </param>
+        /// <param name="cellY"> 砍的是樹的第幾格 Y </param>
         /// <param name="amount"> 傷害量 </param>
-        public void ApplyDamage(Vector2Int root, float amount)
+        public void ApplyDamage(Vector2Int root, int cellY, float amount)
         {
             if (!TryGetData(root, out _, out _, out var species)) return;
             
@@ -87,11 +88,49 @@ namespace World
 
             if (damage >= species.MiningTime)
             {
-                Fell(root);
+                Cut(root, cellY);
                 return;
             }
 
             damages[root] = damage;
+        }
+
+        /// <summary>
+        /// 從點擊的那一格開始往上砍斷，剩下的留作樹樁
+        /// </summary>
+        /// <param name="root"> 樹的根部位置 </param>
+        /// <param name="cellY"> 玩家砍到的位置 </param>
+        private void Cut(Vector2Int root, int cellY)
+        {
+            if (!TryGetData(root, out var index, out var data, out var species)) return;
+
+            var keep = Mathf.Clamp(cellY - root.y, 0, data.height - 1);
+
+            if (keep == 0)
+            {
+                Fell(root);
+                return;
+            }
+
+            var removed = data.height - keep;
+            
+            #region 更新資料
+                data.height = keep;
+                worldSystem.WorldData.Trees[index] = data;
+                damages.Remove(root);
+            #endregion
+
+            #region 更新外觀
+                var trunk = species.Trunks[data.trunkIndex];
+                var canopy = species.Canopies[data.canopyIndex];
+                views[root].Setup(root, trunk, canopy, data.flip, keep);
+            #endregion
+            
+            #region 生成樹木的掉落物
+                var amount = species.RollDropAmount(removed);
+                var dropPosition = new Vector3(root.x + .5f, root.y + keep + .5f, 0);
+                worldSystem.WorldItemDropSystem.Spawn(species.DropItem, amount, dropPosition);
+            #endregion
         }
 
         /// <summary>
