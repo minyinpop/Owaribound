@@ -22,7 +22,7 @@ namespace World.Configs.Tree
                 total += entry.weight;
             if (total <= 0) return -1;
 
-            var roll = random.NextDouble() + total;
+            var roll = random.NextDouble() * total;
             for (var i = 0; i < entries.Count; i++)
             {
                 roll -= entries[i].weight;
