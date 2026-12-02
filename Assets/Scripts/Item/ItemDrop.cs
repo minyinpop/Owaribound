@@ -11,15 +11,34 @@ namespace Item
         [field: SerializeField] private Rigidbody2D rig;
                                 public Rigidbody2D Rig => rig;
         
+        // ================================
+        
         [field: Header("屬性設定")]
         [field: Tooltip("物品掉落時的跳躍力道")]
         [field: SerializeField] private float popForce = 3;
+        
+        // ================================
+        
+        [field: Header("浮動設定")]
+        [field: Tooltip("浮動的最大高度（單位：格），2 / 16 代表 2 格像素")]
+        [field: SerializeField] private float bobHeight = 2f / 16f;
+        [field: Tooltip("浮動的速度")]
+        [field: SerializeField] private float bobSpeed = 2f;
         
         public ItemConfig ItemConfig { get; private set; }
         public int Count { get; private set; }
         
         public float PickupableTime { get; private set; }
         public bool CanPickup => Time.time >= PickupableTime;
+
+        private float bobPhase;
+
+        private void Update()
+        {
+            var t = (Mathf.Sin(Time.time * bobSpeed + bobPhase) + 1) * .5f;
+            var y = Mathf.Round(t + bobHeight * 16) / 16;
+            spr.transform.localPosition = new Vector3(0, y, 0);
+        }
 
         public void Initialize(ItemConfig itemConfig, int count)
         {
@@ -28,6 +47,8 @@ namespace Item
 
             spr.sprite = ItemConfig.Icon;
             rig.linearVelocity = new Vector2(Random.Range(-.5f, .5f), 1) * popForce;
+
+            bobPhase = Random.Range(0, Mathf.PI * 2);
         }
 
         public void SetCount(int count)
