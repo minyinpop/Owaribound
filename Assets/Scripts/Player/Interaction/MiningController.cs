@@ -70,7 +70,7 @@ namespace Player.Interaction
             if (!cursorController.InReach) return;
             if (layer == WorldLayer.Block && worldSystem.WorldTreeSystem.TryGetTree(cursorController.MouseWorldPos, cursorController.Cell, out var root))
             {
-                Debug.Log($"指到樹了：{root}");
+                worldSystem.WorldTreeSystem.ApplyDamage(root, miningPower * Time.deltaTime);
                 return;
             }
 

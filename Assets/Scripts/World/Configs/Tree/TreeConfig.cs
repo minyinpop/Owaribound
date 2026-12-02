@@ -25,7 +25,7 @@ namespace World.Configs.Tree
         [field: Tooltip("要掉落的物品資料")]
         [field: SerializeField] private ItemConfig dropItem;
                                 public  ItemConfig DropItem => dropItem;
-        [field: Tooltip("要掉落的物品會在多大的範圍內生成")]
+        [field: Tooltip("掉落物會掉落多少的數量")]
         [field: SerializeField] private Vector2Int dropAmountRange = new(5, 10);
                                 public Vector2Int DropAmountRange => dropAmountRange;
     }
