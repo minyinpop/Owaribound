@@ -11,9 +11,13 @@ namespace World.Tree
         [field: SerializeField] private SpriteRenderer canopyRenderer;
 
         private const float TrunkHalfWidth = .4f;
+        
+        public Vector2Int Root { get; private set; }
 
-        public void Setup(Trunk trunk, Sprite canopy, bool flip, int height)
+        public void Setup(Vector2Int root, Trunk trunk, Sprite canopy, bool flip, int height)
         {
+            Root = root;
+
             var isFull = height >= trunk.height;
 
             trunkRenderer.sprite = isFull ? trunk.sprite : CropTrunk(trunk.sprite, height);

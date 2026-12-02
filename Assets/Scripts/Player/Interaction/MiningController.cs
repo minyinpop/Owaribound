@@ -68,6 +68,11 @@ namespace Player.Interaction
 
             if (waitForRelease) return;
             if (!cursorController.InReach) return;
+            if (layer == WorldLayer.Block && worldSystem.WorldTreeSystem.TryGetTree(cursorController.MouseWorldPos, cursorController.Cell, out var root))
+            {
+                Debug.Log($"指到樹了：{root}");
+                return;
+            }
 
             worldSystem.WorldDamageSystem.ApplyDamage(cursorController.Cell, layer, miningPower * Time.deltaTime);
         }
