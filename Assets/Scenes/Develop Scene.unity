@@ -1275,6 +1275,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Tree.WorldTreeSystem
   treePrefab: {fileID: 2291217771759429070, guid: dfe2b407dca0b3d45bc79dfb4b139668, type: 3}
+  treeLayer:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!1001 &340264596
 PrefabInstance:
   m_ObjectHideFlags: 0
