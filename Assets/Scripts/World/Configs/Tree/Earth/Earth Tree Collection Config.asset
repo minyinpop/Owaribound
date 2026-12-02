@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f929277d94e4d12a5e80348509b2870, type: 3}
+  m_Name: Earth Tree Collection Config
+  m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Tree.TreeCollectionConfig
+  entries:
+  - tree: {fileID: 11400000, guid: b67fbf48bdb254c4fa10b085893de2ff, type: 2}
+    weight: 1
+  - tree: {fileID: 11400000, guid: ddc7a10c0eed5104b98d14bfe3582750, type: 2}
+    weight: 1
+  - tree: {fileID: 11400000, guid: 822a77d43cbcbfb459a79a994fb7f7d8, type: 2}
+    weight: 1

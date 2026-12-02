@@ -112,8 +112,9 @@ namespace World.Configs.World
         // ================================
         
         [field: Header("樹木參數")]
-        [field: SerializeField] private TreeConfig tree;
-                                public TreeConfig Tree => tree;
+        [field: Tooltip("這顆星球會出現的樹木的集合")]
+        [field: SerializeField] private TreeCollectionConfig treeCollection;
+                                public TreeCollectionConfig TreeCollection => treeCollection;
                                 
         [field: Range(0, 1)]
         [field: Tooltip("每一格草地長樹的機率")]

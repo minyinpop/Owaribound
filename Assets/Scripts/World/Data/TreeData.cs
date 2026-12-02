@@ -28,5 +28,10 @@ namespace World.Data
         /// 樹的總高度
         /// </summary>
         public int height;
+
+        /// <summary>
+        /// 樹木在列表裡的索引
+        /// </summary>
+        public int speciesIndex;
     }
 }

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db9f20d5dd134a5c9002702128550c09, type: 3}
+  m_Name: Earth Flat Tree 03
+  m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Tree.TreeConfig
+  trunks:
+  - sprite: {fileID: 21300000, guid: 60de5cf88f76fd64680142cbf5703408, type: 3}
+    height: 4
+    rootWidth: 1
+    canopyAnchor: {x: 0.031, y: 4.125}
+  - sprite: {fileID: 21300000, guid: 1d4932eab3d7e2a4f874fc3158c08902, type: 3}
+    height: 5
+    rootWidth: 1
+    canopyAnchor: {x: -0.031, y: 5.125}
+  - sprite: {fileID: 21300000, guid: b806d7f86ded88048897cfa71bc0f390, type: 3}
+    height: 6
+    rootWidth: 1
+    canopyAnchor: {x: 0.094, y: 6.125}
+  canopies:
+  - {fileID: 21300000, guid: e084114a8ae8e504eb3f6549b58092cd, type: 3}
+  - {fileID: 21300000, guid: 56f85ff9360490f47b35cc801f97e5dc, type: 3}
+  - {fileID: 21300000, guid: 2b18a253a048fec4887ce72c165a629c, type: 3}
+  - {fileID: 21300000, guid: 427aed97e59ab764bbbdaaec66fca9b1, type: 3}
+  miningTime: 2
+  dropItem: {fileID: 11400000, guid: 1e04582be1358b84c83e510c048488ff, type: 2}
+  dropPerHeight: {x: 5, y: 10}

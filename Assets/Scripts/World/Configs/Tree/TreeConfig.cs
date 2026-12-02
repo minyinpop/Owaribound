@@ -25,9 +25,22 @@ namespace World.Configs.Tree
         [field: Tooltip("要掉落的物品資料")]
         [field: SerializeField] private ItemConfig dropItem;
                                 public  ItemConfig DropItem => dropItem;
-        [field: Tooltip("掉落物會掉落多少的數量")]
-        [field: SerializeField] private Vector2Int dropAmountRange = new(5, 10);
-                                public Vector2Int DropAmountRange => dropAmountRange;
+        [field: Tooltip("每 1 格樹幹掉落的數量範圍")]
+        [field: SerializeField] private Vector2Int dropPerHeight = new(5, 10);
+                                public Vector2Int DropPerHeight => dropPerHeight;
+
+        /// <summary>
+        /// 依照所砍到的格數，下去獲得每格所掉落物品的數量
+        /// </summary>
+        /// <param name="removedHeight"> 砍掉的格數 </param>
+        /// <returns> 回傳掉落的數量 </returns>
+        public int RollDropAmount(int removedHeight)
+        {
+            var total = 0;
+            for (var i = 0; i < removedHeight; i++)
+                total += Random.Range(dropPerHeight.x, dropPerHeight.y + 1);
+            return total;
+        }
     }
 
     [System.Serializable]

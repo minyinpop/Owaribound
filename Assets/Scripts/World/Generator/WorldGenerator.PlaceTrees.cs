@@ -12,10 +12,10 @@ namespace World.Generator
         private void PlaceTrees(System.Random random)
         {
             var config = worldSystem.WorldConfig;
-            var tree = config.Tree;
+            var collection = config.TreeCollection;
             
-            if (tree == null) return;
-            if (tree.Trunks.Length == 0) return;
+            if (collection == null) return;
+            if (collection.Entries.Count == 0) return;
 
             var occupiedMaxX = float.MinValue;
 
@@ -24,8 +24,12 @@ namespace World.Generator
                 if (random.NextDouble() > config.TreeChance) continue;
                 if (!TryGetGrassTop(x, out var groundY)) continue;
 
-                var trunkIndex = random.Next(tree.Trunks.Length);
-                var trunk = tree.Trunks[trunkIndex];
+                var speciesIndex = collection.PickIndex(random);
+                if (speciesIndex < 0) continue;
+
+                var species = collection.GetTreeConfig(speciesIndex);
+                var trunkIndex = random.Next(species.Trunks.Length);
+                var trunk = species.Trunks[trunkIndex];
                 
                 if (!IsFlatGround(x, groundY, trunk.rootWidth)) continue;
                 
@@ -38,8 +42,9 @@ namespace World.Generator
                 worldSystem.WorldData.Trees.Add(new TreeData
                 {
                     root = new Vector2Int(x, groundY + 1),
+                    speciesIndex = speciesIndex,
                     trunkIndex = trunkIndex,
-                    canopyIndex = random.Next(tree.Canopies.Length),
+                    canopyIndex = random.Next(species.Canopies.Length),
                     flip = flip,
                     height = trunk.height
                 });

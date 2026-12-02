@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using World.Configs.Tree;
+using World.Data;
 using World.Tree;
 
 namespace World
@@ -27,19 +29,23 @@ namespace World
         /// </summary>
         public void SpawnAll()
         {
+            var collection = worldSystem.WorldConfig.TreeCollection;
+
             foreach (var view in views.Values)
                 Destroy(view.gameObject);
+            
             views.Clear();
-
-            var config = worldSystem.WorldConfig.Tree;
+            groundToRoot.Clear();
+            damages.Clear();
 
             foreach (var data in worldSystem.WorldData.Trees)
             {
-                var trunk = config.Trunks[data.trunkIndex];
-                var position = new Vector3(data.root.x +.5f, data.root.y, 0);
+                var species = collection.GetTreeConfig(data.speciesIndex);
+                var trunk = species.Trunks[data.trunkIndex];
+                var position = new Vector3(data.root.x + .5f, data.root.y, 0);
                 var view = Instantiate(treePrefab, position, Quaternion.identity, transform);
-
-                view.Setup(data.root, trunk, config.Canopies[data.canopyIndex], data.flip, data.height);
+                
+                view.Setup(data.root, trunk, species.Canopies[data.canopyIndex], data.flip, data.height);
                 views.Add(data.root, view);
 
                 var half = trunk.rootWidth / 2;
@@ -74,10 +80,12 @@ namespace World
         /// <param name="amount"> 傷害量 </param>
         public void ApplyDamage(Vector2Int root, float amount)
         {
+            if (!TryGetData(root, out _, out _, out var species)) return;
+            
             damages.TryGetValue(root, out var damage);
             damage += amount;
 
-            if (damage >= worldSystem.WorldConfig.Tree.MiningTime)
+            if (damage >= species.MiningTime)
             {
                 Fell(root);
                 return;
@@ -92,16 +100,12 @@ namespace World
         /// <param name="root"> 樹根部的位置 </param>
         private void Fell(Vector2Int root)
         {
-            var trees = worldSystem.WorldData.Trees;
-            var index = trees.FindIndex(t => t.root == root);
-            if (index < 0) return;
+            if (!TryGetData(root, out var index, out var data, out var species)) return;
 
-            var data = trees[index];
-            var config = worldSystem.WorldConfig.Tree;
-            var trunk = config.Trunks[data.trunkIndex];
-
+            var trunk = species.Trunks[data.trunkIndex];
+            
             # region 移除資料
-                trees.RemoveAt(index);
+                worldSystem.WorldData.Trees.RemoveAt(index);
                 damages.Remove(root);
 
                 var half = trunk.rootWidth / 2;
@@ -115,11 +119,35 @@ namespace World
             #endregion
 
             #region 生成樹木的掉落物
-                var range = config.DropAmountRange;
-                var amount = Random.Range(range.x, range.y + 1);
+                var amount = species.RollDropAmount(data.height);
                 var dropPosition = new Vector3(root.x + .5f, root.y + .5f, 0);
-                worldSystem.WorldItemDropSystem.Spawn(config.DropItem, amount, dropPosition);
+                worldSystem.WorldItemDropSystem.Spawn(species.DropItem, amount, dropPosition);
             #endregion
+        }
+
+        /// <summary>
+        /// 用樹根找到這棵樹的資料
+        /// </summary>
+        /// <param name="root"> 要找尋的樹根 </param>
+        /// <param name="index"> 在列表裡的索引 </param>
+        /// <param name="data"> 樹木的資料 </param>
+        /// <param name="species"> 樹木的類型 </param>
+        /// <returns> 回傳是否獲取成功 </returns>
+        private bool TryGetData(Vector2Int root, out int index, out TreeData data, out TreeConfig species)
+        {
+            var trees = worldSystem.WorldData.Trees;
+            index = trees.FindIndex(t => t.root == root);
+
+            if (index < 0)
+            {
+                data = default;
+                species = null;
+                return false;
+            }
+
+            data = trees[index];
+            species = worldSystem.WorldConfig.TreeCollection.GetTreeConfig(data.speciesIndex);
+            return true;
         }
     }
 }

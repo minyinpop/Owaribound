@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2660dd9ce1c4a0688caa7ba8fd84e71, type: 3}
   m_Name: Earth Config
   m_EditorClassIdentifier: Assembly-CSharp::World.Generator.PlanetConfig
-  width: 300
+  width: 500
   height: 200
   baseHeight: 60
   amplitude: 20
@@ -35,5 +35,5 @@ MonoBehaviour:
   caveScale: 0.08
   caveThreshold: 0.65
   caveStartDepth: 16
-  tree: {fileID: 11400000, guid: b67fbf48bdb254c4fa10b085893de2ff, type: 2}
+  treeCollection: {fileID: 11400000, guid: bb0064177ee64cb4ba8ed4df01e4f961, type: 2}
   treeChance: 0.3
