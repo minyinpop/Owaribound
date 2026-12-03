@@ -43,7 +43,7 @@ namespace World.Tree
             var speed = Mathf.Lerp(shakeSpeed.x, shakeSpeed.y, progress);
             var amplitude = Mathf.Lerp(shakeAngle.x, shakeAngle.y, progress);
             
-            phase = speed * Time.deltaTime;
+            phase += speed * Time.deltaTime;
             visual.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(phase) * amplitude);
         }
 

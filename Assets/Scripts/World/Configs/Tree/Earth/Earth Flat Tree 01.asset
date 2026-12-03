@@ -30,6 +30,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 56f85ff9360490f47b35cc801f97e5dc, type: 3}
   - {fileID: 21300000, guid: 2b18a253a048fec4887ce72c165a629c, type: 3}
   - {fileID: 21300000, guid: 427aed97e59ab764bbbdaaec66fca9b1, type: 3}
-  miningTime: 6
+  miningTime: 12
   dropItem: {fileID: 11400000, guid: 1e04582be1358b84c83e510c048488ff, type: 2}
-  dropPerHeight: {x: 20, y: 30}
+  dropPerHeight: {x: 5, y: 15}
