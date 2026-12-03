@@ -41,7 +41,7 @@ namespace World.Tree
         /// <param name="showCanopy"> 是否顯示樹冠（剩下樹樁的樹沒有樹冠） </param>
         /// <param name="flip"> 是否翻轉 </param>
         /// <param name="keep"> 留在原地的樹樁格數 </param>
-        /// <param name="height"> 倒下的樹幹格數 </param>
+        /// <param name="height"> 砍伐前的高度 </param>
         /// <param name="direction"> 倒下的方向 </param>
         /// <param name="species"> 樹木的資料 </param>
         /// <param name="dropSystem"> 掉落物系統 </param>
@@ -93,7 +93,7 @@ namespace World.Tree
         }
 
         /// <summary>
-        /// 用於計算剩下多高的樹樁
+        /// 裁出倒下的那一段樹幹：去掉下面的樹樁，上面裁到砍之前的高度
         /// </summary>
         /// <param name="source"> 樹幹的圖片 </param>
         /// <param name="keep"> 要保留的格數 </param>

@@ -115,7 +115,6 @@ namespace World
 
             var trunk = species.Trunks[data.trunkIndex];
             var keep = Mathf.Clamp(cellY - root.y, 0, data.height - 1);
-            var removed = data.height - keep;
             var hasCanopy = data.height >= trunk.height;
             var direction = root.x + .5f >= playerX ? 1 : -1;
             
