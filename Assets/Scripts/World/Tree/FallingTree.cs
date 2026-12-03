@@ -67,7 +67,7 @@ namespace World.Tree
 
             transform.localScale = new Vector3(flip ? - 1 : 1, 1, 1);
 
-            this.length = height;
+            this.length = height - keep;
             this.direction = direction;
             this.species = species;
             this.dropSystem = dropSystem;
