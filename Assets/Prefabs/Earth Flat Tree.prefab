@@ -279,3 +279,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.Tree.TreeView
   trunkRenderer: {fileID: 5873747953598213174}
   canopyRenderer: {fileID: 6369234690145272123}
+  visual: {fileID: 751944613610770659}
+  shakeAngle: {x: 1, y: 30}
+  shakeSpeed: {x: 3, y: 15}

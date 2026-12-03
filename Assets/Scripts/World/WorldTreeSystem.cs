@@ -93,6 +93,9 @@ namespace World
             }
 
             damages[root] = damage;
+
+            if (views.TryGetValue(root, out var view))
+                view.Hit(damage / species.MiningTime);
         }
 
         /// <summary>
