@@ -39,7 +39,7 @@ namespace Item
             var t = (Mathf.Sin(Time.time * bobSpeed + bobPhase) + 1) * .5f;
             var y = 0f;
             if (isPixelBob)
-                y = Mathf.Round(t + bobHeight * 16) / 16;
+                y = Mathf.Round(t * bobHeight * 16) / 16;
             else
                 y = t * bobHeight;
             spr.transform.localPosition = new Vector3(0, y, 0);
