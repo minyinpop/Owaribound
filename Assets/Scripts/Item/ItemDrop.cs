@@ -1,6 +1,5 @@
 using Item.Configs;
 using UnityEngine;
-using World.Configs.Block;
 
 namespace Item
 {
@@ -24,6 +23,8 @@ namespace Item
         [field: SerializeField] private float bobHeight = 2f / 16f;
         [field: Tooltip("浮動的速度")]
         [field: SerializeField] private float bobSpeed = 2f;
+        [field: Tooltip("是否依照像素點的方式一格一格移動")]
+        [field: SerializeField] private bool isPixelBob;
         
         public ItemConfig ItemConfig { get; private set; }
         public int Count { get; private set; }
@@ -36,7 +37,11 @@ namespace Item
         private void Update()
         {
             var t = (Mathf.Sin(Time.time * bobSpeed + bobPhase) + 1) * .5f;
-            var y = Mathf.Round(t + bobHeight * 16) / 16;
+            var y = 0f;
+            if (isPixelBob)
+                y = Mathf.Round(t + bobHeight * 16) / 16;
+            else
+                y = t * bobHeight;
             spr.transform.localPosition = new Vector3(0, y, 0);
         }
 

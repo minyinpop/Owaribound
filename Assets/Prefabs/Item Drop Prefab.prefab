@@ -124,7 +124,8 @@ MonoBehaviour:
   rig: {fileID: 5764163000265857661}
   popForce: 3
   bobHeight: 0.125
-  bobSpeed: 16
+  bobSpeed: 8
+  isPixelBob: 1
 --- !u!1 &5205752577497559739
 GameObject:
   m_ObjectHideFlags: 0
