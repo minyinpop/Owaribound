@@ -8,8 +8,13 @@ namespace World
 {
     public sealed class WorldTreeSystem : MonoBehaviour
     {
+        [field: Header("預置件")]
         [field: Tooltip("樹的預置件")]
         [field: SerializeField] private TreeView treePrefab;
+        [field: Tooltip("倒下中的樹的預置件")]
+        [field: SerializeField] private FallingTree fallingTreePrefab;
+        
+        // ================================
         
         [field: Tooltip("樹所在的圖層")]
         [field: SerializeField] private LayerMask treeLayer;
@@ -79,7 +84,7 @@ namespace World
         /// <param name="root"> 樹的根部的位置 </param>
         /// <param name="cellY"> 砍的是樹的第幾格 Y </param>
         /// <param name="amount"> 傷害量 </param>
-        public void ApplyDamage(Vector2Int root, int cellY, float amount)
+        public void ApplyDamage(Vector2Int root, int cellY, float playerX, float amount)
         {
             if (!TryGetData(root, out _, out _, out var species)) return;
             
@@ -88,7 +93,7 @@ namespace World
 
             if (damage >= species.MiningTime)
             {
-                Cut(root, cellY);
+                Cut(root, cellY, playerX);
                 return;
             }
 
@@ -103,36 +108,37 @@ namespace World
         /// </summary>
         /// <param name="root"> 樹的根部位置 </param>
         /// <param name="cellY"> 玩家砍到的位置 </param>
-        private void Cut(Vector2Int root, int cellY)
+        /// <param name="playerX"> 玩家的 X 座標 </param>
+        private void Cut(Vector2Int root, int cellY, float playerX)
         {
             if (!TryGetData(root, out var index, out var data, out var species)) return;
 
+            var trunk = species.Trunks[data.trunkIndex];
             var keep = Mathf.Clamp(cellY - root.y, 0, data.height - 1);
+            var removed = data.height - keep;
+            var hasCanopy = data.height >= trunk.height;
+            var direction = root.x + .5f >= playerX ? 1 : -1;
+            
+            #region 生成倒下的樹
+                var pivot = new Vector3(root.x + .5f, root.y + keep, 0);
+                var falling = Instantiate(fallingTreePrefab, pivot, Quaternion.identity, transform);
+                falling.Setup(trunk, species.Canopies[data.canopyIndex], hasCanopy, data.flip, keep, removed, direction, species, worldSystem.WorldItemDropSystem);
+            #endregion
 
             if (keep == 0)
             {
                 Fell(root);
                 return;
             }
-
-            var removed = data.height - keep;
             
             #region 更新資料
                 data.height = keep;
                 worldSystem.WorldData.Trees[index] = data;
                 damages.Remove(root);
             #endregion
-
-            #region 更新外觀
-                var trunk = species.Trunks[data.trunkIndex];
-                var canopy = species.Canopies[data.canopyIndex];
-                views[root].Setup(root, trunk, canopy, data.flip, keep);
-            #endregion
             
-            #region 生成樹木的掉落物
-                var amount = species.RollDropAmount(removed);
-                var dropPosition = new Vector3(root.x + .5f, root.y + keep + .5f, 0);
-                worldSystem.WorldItemDropSystem.Spawn(species.DropItem, amount, dropPosition);
+            #region 更新外觀
+                views[root].Setup(root, trunk, species.Canopies[data.canopyIndex], data.flip, keep);
             #endregion
         }
 
