@@ -65,7 +65,7 @@ namespace Item
             if (rig.bodyType != RigidbodyType2D.Kinematic)
                 rig.bodyType = RigidbodyType2D.Kinematic;
             
-            attractSpeed = Mathf.Min(attractSpeed * attractAcceleration * Time.fixedDeltaTime, maxAttractSpeed);
+            attractSpeed = Mathf.Min(attractSpeed + attractAcceleration * Time.fixedDeltaTime, maxAttractSpeed);
 
             var direction = (attractTarget - rig.position).normalized;
             rig.linearVelocity = direction * attractSpeed;

@@ -38,7 +38,7 @@ namespace Player
         private void FixedUpdate()
         {
             var center = (Vector2)transform.position + Vector2.up;
-            Physics2D.OverlapCircle(center, pickupRadius, filter, hits);
+            Physics2D.OverlapCircle(center, magnetRadius, filter, hits);
 
             foreach (var hit in hits)
             {
