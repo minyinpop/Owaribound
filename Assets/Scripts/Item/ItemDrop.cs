@@ -25,8 +25,8 @@ namespace Item
         // ================================
         
         [field: Header("浮動設定")]
-        [field: Tooltip("浮動的最大高度（單位：格），2 / 16 代表 2 格像素")]
-        [field: SerializeField] private float bobHeight = 2f / 16f;
+        [field: Tooltip("浮動的最大高度（單位：格），2 / 8 代表 2 格像素")]
+        [field: SerializeField] private float bobHeight = 2f / 8f;
         [field: Tooltip("浮動的速度")]
         [field: SerializeField] private float bobSpeed = 2f;
         [field: Tooltip("是否依照像素點的方式一格一格移動")]

@@ -953,6 +953,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   leaveGroundDelay: 0.08
+  bodyCenterHeight: 2
 --- !u!114 &238487996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1002,7 +1003,7 @@ MonoBehaviour:
   dropLayer:
     serializedVersion: 2
     m_Bits: 128
-  magnetRadius: 6
+  magnetRadius: 3
   pickupRadius: 1
 --- !u!114 &238487999
 MonoBehaviour:

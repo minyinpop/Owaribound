@@ -65,14 +65,5 @@ namespace Player
                     dropItem.SetCount(left);
             }
         }
-        
-        private void OnDrawGizmosSelected()
-        {
-            var center = playerController.BodyCenter;
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawWireSphere(center, magnetRadius);
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(center, pickupRadius);
-        }
     }
 }
