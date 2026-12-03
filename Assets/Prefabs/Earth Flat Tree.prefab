@@ -313,4 +313,4 @@ MonoBehaviour:
   canopyRenderer: {fileID: 6369234690145272123}
   visual: {fileID: 4118738003661579466}
   shakeAngle: {x: 1, y: 5}
-  shakeSpeed: {x: 1, y: 10}
+  shakeSpeed: {x: 15, y: 40}
