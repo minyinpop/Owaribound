@@ -122,10 +122,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item.ItemDrop
   spr: {fileID: 5844892761579364081}
   rig: {fileID: 5764163000265857661}
-  popForce: 3
-  bobHeight: 0.125
+  popForce: 6
+  bobHeight: 0.25
   bobSpeed: 8
   isPixelBob: 1
+  attractAcceleration: 30
+  maxAttractSpeed: 15
 --- !u!1 &5205752577497559739
 GameObject:
   m_ObjectHideFlags: 0

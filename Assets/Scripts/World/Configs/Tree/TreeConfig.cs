@@ -60,7 +60,7 @@ namespace World.Configs.Tree
         public Vector2 canopyAnchor;
         
         [field: Tooltip("樹幹根部寬度的一半")]
-        public const float TrunkHalfWidth = .4f;
+        public const float TrunkHalfWidth = .8f;
 
         /// <summary>
         /// 從樹根中心獲取樹幹的左右範圍（單位：格）

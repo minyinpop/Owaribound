@@ -268,7 +268,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 12
+    OrthographicSize: 24
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -856,18 +856,18 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.9}
+  m_Offset: {x: 0, y: 1.8}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 2, y: 2}
+    oldSize: {x: 4, y: 4}
     newSize: {x: 2, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.75, y: 1.75}
-  m_EdgeRadius: 0.05
+  m_Size: {x: 1.5, y: 3.5}
+  m_EdgeRadius: 0.1
 --- !u!50 &238487992
 Rigidbody2D:
   serializedVersion: 5
@@ -944,11 +944,11 @@ MonoBehaviour:
   rig: {fileID: 238487992}
   anima: {fileID: 238487993}
   input: {fileID: 1582127138}
-  moveSpeed: 5
-  jumpForce: 6.5
-  offset: {x: 0, y: 0.1}
-  size: {x: 0.7, y: 0.05}
-  distance: 0.15
+  moveSpeed: 10
+  jumpForce: 13
+  offset: {x: 0, y: 0.2}
+  size: {x: 1.4, y: 0.1}
+  distance: 0.3
   layerMask:
     serializedVersion: 2
     m_Bits: 64
@@ -966,7 +966,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.MiningController
   worldSystem: {fileID: 288021478}
-  reach: 3
+  reach: 6
   cursorRenderer: {fileID: 1728223939}
   inReachColor: {r: 1, g: 1, b: 1, a: 1}
   outOfReachColor: {r: 1, g: 0, b: 0, a: 1}
@@ -984,7 +984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.InventoryController
   size: 50
   dropSystem: {fileID: 288021479}
-  throwForce: 5
+  throwForce: 10
   throwPickupDelay: 1.5
 --- !u!114 &238487998
 MonoBehaviour:
@@ -1002,8 +1002,8 @@ MonoBehaviour:
   dropLayer:
     serializedVersion: 2
     m_Bits: 128
-  magnetRadius: 3
-  pickupRadius: 0.5
+  magnetRadius: 6
+  pickupRadius: 1
 --- !u!114 &238487999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2146,7 +2146,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 12
+  orthographic size: 24
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

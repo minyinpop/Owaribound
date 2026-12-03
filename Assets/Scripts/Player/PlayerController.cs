@@ -29,6 +29,11 @@ namespace Player
         [field: SerializeField] private LayerMask layerMask;
         [field: SerializeField] private float leaveGroundDelay = .08f;
         
+        [field: Header("身體設定")]
+        [field: Tooltip("身體中心相對於腳底的高度（格）")]
+        [field: SerializeField] private float bodyCenterHeight = 2;
+                                public Vector3 BodyCenter => transform.position + Vector3.up * bodyCenterHeight;
+        
         public bool IsGrounded { get; private set; }
         public bool IsAirborne { get; private set; }
 

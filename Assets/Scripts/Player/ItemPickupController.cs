@@ -5,6 +5,7 @@ using World;
 
 namespace Player
 {
+    [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(InventoryController))]
     public sealed class ItemPickupController : MonoBehaviour
     {
@@ -21,12 +22,14 @@ namespace Player
         [field: Tooltip("物品拾取範圍（格）")]
         [field: SerializeField] private float pickupRadius = .5f;
         
+        private PlayerController playerController;
         private InventoryController inventoryController;
         private ContactFilter2D filter;
         private readonly List<Collider2D> hits = new();
 
         private void Awake()
         {
+            playerController = GetComponent<PlayerController>();
             inventoryController = GetComponent<InventoryController>();
             filter = new ContactFilter2D
             {
@@ -37,7 +40,7 @@ namespace Player
 
         private void FixedUpdate()
         {
-            var center = (Vector2)transform.position + Vector2.up;
+            var center = playerController.BodyCenter;
             Physics2D.OverlapCircle(center, magnetRadius, filter, hits);
 
             foreach (var hit in hits)
@@ -65,7 +68,7 @@ namespace Player
         
         private void OnDrawGizmosSelected()
         {
-            var center = transform.position + Vector3.up;
+            var center = playerController.BodyCenter;
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireSphere(center, magnetRadius);
             Gizmos.color = Color.yellow;

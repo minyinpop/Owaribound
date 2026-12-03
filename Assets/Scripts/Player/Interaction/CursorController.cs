@@ -29,7 +29,7 @@ namespace Player.Interaction
         public Vector3Int Cell { get; private set; }
         public bool InReach { get; private set; }
         
-        private PlayerController playerCo;
+        private PlayerController playerController;
         private Camera cam;
         
         public bool IsOverUI { get; private set; }
@@ -37,7 +37,7 @@ namespace Player.Interaction
 
         private void Awake()
         {
-            playerCo = GetComponent<PlayerController>();
+            playerController = GetComponent<PlayerController>();
             cam = Camera.main;
         }
 
@@ -48,14 +48,14 @@ namespace Player.Interaction
                 cursorRenderer.enabled = !IsOverUI;
             #endregion
             
-            var worldPos = cam.ScreenToWorldPoint(playerCo.Input.MousePos);
+            var worldPos = cam.ScreenToWorldPoint(playerController.Input.MousePos);
             worldPos.z = 0;
             
             MouseWorldPos = worldPos;
             
             Cell = worldSystem.BlockTilemap.WorldToCell(worldPos);
             var cellCenter = worldSystem.BlockTilemap.GetCellCenterWorld(Cell);
-            var body = transform.position + Vector3.up;
+            var body = playerController.BodyCenter;
             InReach = Vector2.Distance(body, cellCenter) <= reach;
 
             cursorRenderer.transform.position = cellCenter;

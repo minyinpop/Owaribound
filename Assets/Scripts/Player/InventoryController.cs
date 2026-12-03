@@ -24,7 +24,7 @@ namespace Player
         
         // ================================
         
-        private PlayerController playerCo;
+        private PlayerController playerController;
         private CursorController cursorController;
         
         // ================================
@@ -60,7 +60,7 @@ namespace Player
 
         private void Awake()
         {
-            playerCo = GetComponent<PlayerController>();
+            playerController = GetComponent<PlayerController>();
             cursorController = GetComponent<CursorController>();
             
             InventorySystem = new InventorySystem(size);
@@ -68,15 +68,15 @@ namespace Player
 
         private void OnEnable()
         {
-            playerCo.Input.OnHotbarSelected += Select;
-            playerCo.Input.OnMouseScrolled += Scroll;
-            playerCo.Input.OnInventoryToggled += ToggleOpen;
+            playerController.Input.OnHotbarSelected += Select;
+            playerController.Input.OnMouseScrolled += Scroll;
+            playerController.Input.OnInventoryToggled += ToggleOpen;
         }
 
         private void Update()
         {
             if (!IsHolding) return;
-            if (!playerCo.Input.IsPrimaryPressed && !playerCo.Input.IsSecondaryPressed) return;
+            if (!playerController.Input.IsPrimaryPressed && !playerController.Input.IsSecondaryPressed) return;
             if (cursorController.IsOverUI) return;
 
             DropHeld();
@@ -84,9 +84,9 @@ namespace Player
 
         private void OnDisable()
         {
-            playerCo.Input.OnHotbarSelected -= Select;
-            playerCo.Input.OnMouseScrolled -= Scroll;
-            playerCo.Input.OnInventoryToggled -= ToggleOpen;
+            playerController.Input.OnHotbarSelected -= Select;
+            playerController.Input.OnMouseScrolled -= Scroll;
+            playerController.Input.OnInventoryToggled -= ToggleOpen;
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Player
         /// <param name="count"> 要被丟棄的數量 </param>
         private void Throw(ItemConfig item, int count)
         {
-            var origin = transform.position + Vector3.up;
+            var origin = playerController.BodyCenter;
             var dir = Mathf.Sign(cursorController.MouseWorldPos.x - origin.x);
             
             var drop = dropSystem.Spawn(item, count, origin);

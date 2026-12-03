@@ -36,4 +36,4 @@ MonoBehaviour:
   caveThreshold: 0.65
   caveStartDepth: 16
   treeCollection: {fileID: 11400000, guid: bb0064177ee64cb4ba8ed4df01e4f961, type: 2}
-  treeChance: 0.3
+  treeChance: 0.15

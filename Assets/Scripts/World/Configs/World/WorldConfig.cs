@@ -118,7 +118,7 @@ namespace World.Configs.World
                                 
         [field: Range(0, 1)]
         [field: Tooltip("每一格草地長樹的機率")]
-        [field: SerializeField] private float treeChance = .3f;
+        [field: SerializeField] private float treeChance = .15f;
                                 public float TreeChance => treeChance;
     }
 }
