@@ -122,7 +122,7 @@ namespace World
             #region 生成倒下的樹
                 var pivot = new Vector3(root.x + .5f, root.y + keep, 0);
                 var falling = Instantiate(fallingTreePrefab, pivot, Quaternion.identity, transform);
-                falling.Setup(trunk, species.Canopies[data.canopyIndex], hasCanopy, data.flip, keep, removed, direction, species, worldSystem.WorldItemDropSystem);
+                falling.Setup(trunk, species.Canopies[data.canopyIndex], hasCanopy, data.flip, keep, data.height, direction, species, worldSystem.WorldItemDropSystem);
             #endregion
 
             if (keep == 0)
@@ -164,12 +164,6 @@ namespace World
             #region 移除外觀
                 if (views.Remove(root, out var view))
                     Destroy(view.gameObject);
-            #endregion
-
-            #region 生成樹木的掉落物
-                var amount = species.RollDropAmount(data.height);
-                var dropPosition = new Vector3(root.x + .5f, root.y + .5f, 0);
-                worldSystem.WorldItemDropSystem.Spawn(species.DropItem, amount, dropPosition);
             #endregion
         }
 

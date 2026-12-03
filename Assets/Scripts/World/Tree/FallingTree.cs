@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 using World.Configs.Tree;
 
 namespace World.Tree
@@ -42,7 +41,7 @@ namespace World.Tree
         /// <param name="showCanopy"> 是否顯示樹冠（剩下樹樁的樹沒有樹冠） </param>
         /// <param name="flip"> 是否翻轉 </param>
         /// <param name="keep"> 留在原地的樹樁格數 </param>
-        /// <param name="length"> 倒下的樹幹格數 </param>
+        /// <param name="height"> 倒下的樹幹格數 </param>
         /// <param name="direction"> 倒下的方向 </param>
         /// <param name="species"> 樹木的資料 </param>
         /// <param name="dropSystem"> 掉落物系統 </param>
@@ -52,12 +51,12 @@ namespace World.Tree
             bool showCanopy,
             bool flip,
             int keep,
-            int length,
+            int height,
             int direction,
             TreeConfig species,
             WorldItemDropSystem dropSystem)
         {
-            trunkRenderer.sprite = CropTop(trunk.sprite, keep);
+            trunkRenderer.sprite = CropRange(trunk.sprite, keep, height, showCanopy);
             
             canopyRenderer.gameObject.SetActive(showCanopy);
             if (showCanopy)
@@ -68,7 +67,7 @@ namespace World.Tree
 
             transform.localScale = new Vector3(flip ? - 1 : 1, 1, 1);
 
-            this.length = length;
+            this.length = height;
             this.direction = direction;
             this.species = species;
             this.dropSystem = dropSystem;
@@ -94,21 +93,23 @@ namespace World.Tree
         }
 
         /// <summary>
-        /// 用於計算相對滑鼠下方，幾格樹木要保留，上方幾格要砍掉
+        /// 用於計算剩下多高的樹樁
         /// </summary>
         /// <param name="source"> 樹幹的圖片 </param>
         /// <param name="keep"> 要保留的格數 </param>
+        /// <param name="height"> 原本樹幹的高度 </param>
+        /// <param name="isFull"> 是否是完整的樹 </param>
         /// <returns> 返回裁掉後的樹幹的圖片 </returns>
-        private Sprite CropTop(Sprite source, int keep)
+        private Sprite CropRange(Sprite source, int keep, int height, bool isFull)
         {
-            if (keep <= 0) return source;
-
             var rect = source.rect;
             var ppu = source.pixelsPerUnit;
-            var cut = keep * ppu;
 
-            rect.y += cut;
-            rect.height -= cut;
+            var bottom = rect.y + keep * ppu;
+            var top = isFull ? rect.yMax : rect.y + height * ppu;
+
+            rect.y = bottom;
+            rect.height = top - bottom;
             return Sprite.Create(source.texture, rect, new Vector2(.5f, 0), ppu);
         }
     }
