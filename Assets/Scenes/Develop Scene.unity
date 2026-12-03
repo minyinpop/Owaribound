@@ -999,10 +999,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.ItemPickupController
   dropSystem: {fileID: 288021479}
-  pickupRadius: 1
   dropLayer:
     serializedVersion: 2
     m_Bits: 128
+  magnetRadius: 3
+  pickupRadius: 0.5
 --- !u!114 &238487999
 MonoBehaviour:
   m_ObjectHideFlags: 0

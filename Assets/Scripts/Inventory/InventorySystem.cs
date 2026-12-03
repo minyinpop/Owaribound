@@ -211,5 +211,23 @@ namespace Inventory
 
             OnSlotChanged?.Invoke(index);
         }
+
+        /// <summary>
+        /// 用於檢查背包是否還裝得下這個物品
+        /// </summary>
+        /// <param name="item"> 物品的資料 </param>
+        /// <returns> 回傳是否可以添加 </returns>
+        public bool CanAdd(ItemConfig item)
+        {
+            if (item == null) return false;
+            
+            foreach (var slot in slots)
+            {
+                if (slot.IsEmpty) return true;
+                if (slot.item == item && slot.count < item.MaxStack) return true;
+            }
+
+            return false;
+        }
     }
 }

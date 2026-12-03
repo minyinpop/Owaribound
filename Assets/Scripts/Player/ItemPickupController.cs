@@ -10,10 +10,16 @@ namespace Player
     {
         [field: Header("世界系統")]
         [field: SerializeField] private WorldItemDropSystem dropSystem;
+        
+        // ================================
 
         [field: Header("參數設定")]
-        [field: SerializeField] private float pickupRadius = 1;
+        [field: Tooltip("可以拾取的掉落物的圖層")]
         [field: SerializeField] private LayerMask dropLayer;
+        [field: Tooltip("物品吸引範圍（格）")]
+        [field: SerializeField] private float magnetRadius = 3;
+        [field: Tooltip("物品拾取範圍（格）")]
+        [field: SerializeField] private float pickupRadius = .5f;
         
         private InventoryController inventoryController;
         private ContactFilter2D filter;
@@ -38,6 +44,15 @@ namespace Player
             {
                 if (!hit.TryGetComponent(out ItemDrop dropItem)) continue;
                 if (!dropItem.CanPickup) continue;
+                if (!inventoryController.InventorySystem.CanAdd(dropItem.ItemConfig)) continue;
+
+                var distance = Vector2.Distance(center, dropItem.Rig.position);
+
+                if (distance > pickupRadius)
+                {
+                    dropItem.Attract(center);
+                    continue;
+                }
 
                 var left = inventoryController.InventorySystem.TryAdd(dropItem.ItemConfig, dropItem.Count);
                 
@@ -48,11 +63,13 @@ namespace Player
             }
         }
         
-        
-        
         private void OnDrawGizmosSelected()
         {
-            Gizmos.DrawWireSphere(transform.position + Vector3.up, pickupRadius);
+            var center = transform.position + Vector3.up;
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(center, magnetRadius);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(center, pickupRadius);
         }
     }
 }
