@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2660dd9ce1c4a0688caa7ba8fd84e71, type: 3}
   m_Name: Earth Config
   m_EditorClassIdentifier: Assembly-CSharp::World.Generator.PlanetConfig
-  width: 1000
+  width: 500
   height: 500
-  baseHeight: 120
-  amplitude: 20
-  frequency: 0.05
-  dirtDepthRange: {x: 3, y: 10}
-  dirtFrequency: 0.1
-  spawnFlatRadius: 12
-  spawnBlendWidth: 20
+  baseHeight: 250
+  amplitude: 40
+  frequency: 0.025
+  dirtDepthRange: {x: 6, y: 20}
+  dirtFrequency: 0.05
+  spawnFlatRadius: 24
+  spawnBlendWidth: 40
   spawnFlatness: 0.1
   grass: {fileID: 11400000, guid: d192f36d677286c4f88e1d4caf9e26d4, type: 2}
   dirt: {fileID: 11400000, guid: dffabc6968f503a4ba7e12724410067d, type: 2}
