@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2660dd9ce1c4a0688caa7ba8fd84e71, type: 3}
   m_Name: Earth Config
   m_EditorClassIdentifier: Assembly-CSharp::World.Generator.PlanetConfig
-  width: 500
-  height: 200
-  baseHeight: 60
+  width: 1000
+  height: 500
+  baseHeight: 120
   amplitude: 20
   frequency: 0.05
   dirtDepthRange: {x: 3, y: 10}
@@ -27,13 +27,13 @@ MonoBehaviour:
   stone: {fileID: 11400000, guid: 033f9f99abdf8ac40ab7516e8fc480ea, type: 2}
   ores:
   - {fileID: 11400000, guid: 73dd9bc61f1ace54ea6c942de33c7c91, type: 2}
-  entranceCount: 6
-  entranceLength: 80
-  entranceRadius: 1.5
+  entranceCount: 8
+  entranceLength: 160
+  entranceRadius: 3
   entranceSlope: {x: 15, y: 75}
   entranceWobble: 45
-  caveScale: 0.08
+  caveScale: 0.04
   caveThreshold: 0.65
-  caveStartDepth: 16
+  caveStartDepth: 32
   treeCollection: {fileID: 11400000, guid: bb0064177ee64cb4ba8ed4df01e4f961, type: 2}
   treeChance: 0.3
