@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using World.Data;
 
-namespace World.Configs.Block
+namespace World.Configs.Blocks
 {
     public class BlockConfig : ScriptableObject
     {

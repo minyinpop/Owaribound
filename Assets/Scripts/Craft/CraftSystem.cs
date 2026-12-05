@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Craft.Config;
+using Craft.Configs.Recipes;
 using Inventory;
 
 namespace Craft

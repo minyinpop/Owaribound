@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Item.Configs;
 using UnityEngine;
 
-namespace Craft.Config
+namespace Craft.Configs.Recipes
 {
     [CreateAssetMenu(menuName = "Owaribound/Craft/Recipe Config", fileName = "New Recipe Config")]
     public sealed class RecipeConfig : ScriptableObject

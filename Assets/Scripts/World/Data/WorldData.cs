@@ -33,6 +33,11 @@ namespace World.Data
         /// 每一欄的地表高度
         /// </summary>
         public int[] Surface { get; }
+        
+        /// <summary>
+        /// 這個世界所放置的物品資料
+        /// </summary>
+        public List<WorldObjectData> Objects { get; } = new();
 
         public WorldData(int width, int height)
         {

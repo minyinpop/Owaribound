@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace World.Configs.Tree
+namespace World.Configs.Trees
 {
     [CreateAssetMenu(menuName = "Owaribound/World/Tree/Tree Collection Configs")]
     public sealed class TreeCollectionConfig : ScriptableObject

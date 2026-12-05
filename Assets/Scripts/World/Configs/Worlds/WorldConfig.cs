@@ -1,11 +1,11 @@
 using UnityEngine;
-using World.Configs.Block.Dirt;
-using World.Configs.Block.Grass;
-using World.Configs.Block.Ore;
-using World.Configs.Block.Stone;
-using World.Configs.Tree;
+using World.Configs.Blocks.Dirt;
+using World.Configs.Blocks.Grass;
+using World.Configs.Blocks.Ore;
+using World.Configs.Blocks.Stone;
+using World.Configs.Trees;
 
-namespace World.Configs.World
+namespace World.Configs.Worlds
 {
     [CreateAssetMenu(menuName = "Owaribound/World/Generator/Planet Configs", fileName = "New Planet Config")]
     public sealed class WorldConfig : ScriptableObject

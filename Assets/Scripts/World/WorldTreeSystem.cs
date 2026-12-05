@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using World.Configs.Tree;
+using World.Configs.Trees;
 using World.Data;
 using World.Tree;
 

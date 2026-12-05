@@ -808,7 +808,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1252974933
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -508974368, guid: d6e98901f3e6cc549825e361a2369bc7, type: 3}
@@ -1173,6 +1173,7 @@ GameObject:
   - component: {fileID: 288021476}
   - component: {fileID: 288021479}
   - component: {fileID: 288021480}
+  - component: {fileID: 288021481}
   m_Layer: 0
   m_Name: World System
   m_TagString: Untagged
@@ -1235,6 +1236,7 @@ MonoBehaviour:
   worldDamageSystem: {fileID: 288021476}
   worldItemDropSystem: {fileID: 288021479}
   worldTreeSystem: {fileID: 288021480}
+  worldObjectSystem: {fileID: 0}
   worldConfig: {fileID: 11400000, guid: 4011c272991e825418fbedc62123b75d, type: 2}
   blockTilemap: {fileID: 1714780757}
   wallTilemap: {fileID: 72005180}
@@ -1281,6 +1283,24 @@ MonoBehaviour:
   treeLayer:
     serializedVersion: 2
     m_Bits: 512
+--- !u!114 &288021481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288021473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3191adeda1a4687a6ba5919cc3dd785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World.WorldObjectSystem
+  viewPrefab: {fileID: -5362736385410860075, guid: b52f52268d186ce4f88499ac8958b69c, type: 3}
+  configs:
+  - {fileID: 11400000, guid: 3a4332ab531eaee44aef11f9f831aa5e, type: 2}
+  blockingLayer:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!1001 &340264596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2584,7 +2604,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1353536827
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -2673,7 +2693,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000e33ab938cdd86a7455e1ae4ac7bd4109c5aa52af016135d98d7b08cf67590794i
+  m_ApplyToSortingLayers: 00000000e33ab938cdd86a7455e1ae4ac7bd4109c5aa52af016135d98d7b08cf67590794fb1120a6i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -7327,7 +7347,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 951663331
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -7565,7 +7585,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 155303367
-  m_SortingLayer: 8
+  m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 2a3ae8b64e82795429aba27858c9a0dc, type: 3}

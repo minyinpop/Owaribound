@@ -41,14 +41,21 @@ namespace Player.Interaction
             if (Time.time < nextPlaceTime) return;
 
             var cell = cursorController.Cell;
-            var block = inventoryController.SelectedSlot.item.PlaceBlock;
-
+            var item = inventoryController.SelectedSlot.item;
             var placed = false;
-            
-            if (playerController.Input.IsPrimaryHeld)
-                placed = worldSystem.TryPlaceBlock(cell, block);
-            else if (playerController.Input.IsSecondaryHeld)
-                placed = worldSystem.TryPlaceWall(cell, block);
+
+            if (item.PlaceObject)
+            {
+                if (playerController.Input.IsPrimaryHeld)
+                    placed = worldSystem.WorldObjectSystem.TryPlace(cell, item.PlaceObject);
+            }
+            else
+            {
+                if (playerController.Input.IsPrimaryHeld)
+                    placed = worldSystem.TryPlaceBlock(cell, item.PlaceBlock);
+                else
+                    placed = worldSystem.TryPlaceWall(cell, item.PlaceBlock);
+            }
 
             if (!placed) return;
 

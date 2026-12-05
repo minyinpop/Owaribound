@@ -1,4 +1,4 @@
-using World.Configs.Block;
+using World.Configs.Blocks;
 
 namespace World.Generator
 {

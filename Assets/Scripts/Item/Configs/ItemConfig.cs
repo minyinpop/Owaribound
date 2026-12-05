@@ -1,5 +1,6 @@
 using UnityEngine;
-using World.Configs.Block;
+using World.Configs.Blocks;
+using World.Configs.Objects;
 
 namespace Item.Configs
 {
@@ -25,7 +26,11 @@ namespace Item.Configs
         [field: Tooltip("這個物品放置時候變成什麼方塊，空著代表不能放置")]
         [field: SerializeField] private BlockConfig placeBlock;
                                 public BlockConfig PlaceBlock => placeBlock;
+        
+        [field: Tooltip("這個物品放置時候變成什麼物件，空著代表不能放置")]
+        [field: SerializeField] private WorldObjectConfig placeObject;
+                                public WorldObjectConfig PlaceObject => placeObject;
                                 
-        public bool CanPlace => placeBlock != null;
+        public bool CanPlace => placeBlock != null || placeObject != null;
     }
 }

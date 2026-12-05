@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
-using World.Configs.Block;
-using World.Configs.World;
+using World.Configs.Blocks;
+using World.Configs.Worlds;
 using World.Data;
 using World.Generator;
-using World.Tree;
 
 namespace World
 {
@@ -18,22 +16,21 @@ namespace World
     public sealed class WorldSystem : MonoBehaviour
     {
         [field: Header("自身系統")]
-        [field: Tooltip("世界生成器")]
         [field: SerializeField] private WorldGenerator worldGenerator;
                                 public WorldGenerator WorldGenerator => worldGenerator;
                                 
-        [field: Tooltip("挖掘方塊系統")]
         [field: SerializeField] private WorldDamageSystem worldDamageSystem;
                                 public WorldDamageSystem WorldDamageSystem => worldDamageSystem;
         
-        [field: Tooltip("掉落物系統")]
         [field: SerializeField] private WorldItemDropSystem worldItemDropSystem;
                                 public WorldItemDropSystem WorldItemDropSystem => worldItemDropSystem;
                                 
-        [field: Tooltip("樹木系統")]
         [field: SerializeField] private WorldTreeSystem worldTreeSystem;
                                 public WorldTreeSystem WorldTreeSystem => worldTreeSystem;
-        
+
+        [field: SerializeField] private WorldObjectSystem worldObjectSystem;
+                                public WorldObjectSystem WorldObjectSystem => worldObjectSystem;
+
         // ================================
         
         [field: Header("世界參數")]

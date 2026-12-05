@@ -1,7 +1,7 @@
 using Item;
 using Item.Configs;
 using UnityEngine;
-using World.Configs.Block;
+using World.Configs.Blocks;
 
 namespace World
 {

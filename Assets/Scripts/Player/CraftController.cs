@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Craft;
-using Craft.Config;
+using Craft.Configs.Recipes;
 using UnityEngine;
 
 namespace Player

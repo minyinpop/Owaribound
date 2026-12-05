@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace World.Configs.Block.Ore
+namespace World.Configs.Blocks.Ore
 {
     [CreateAssetMenu(menuName = "Owaribound/World/Block/Ore Configs", fileName = "New Ore Config")]
     public sealed class OreConfig : BlockConfig

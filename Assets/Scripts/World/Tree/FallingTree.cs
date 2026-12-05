@@ -1,5 +1,5 @@
 using UnityEngine;
-using World.Configs.Tree;
+using World.Configs.Trees;
 
 namespace World.Tree
 {

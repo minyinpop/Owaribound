@@ -15,7 +15,7 @@ TagManager:
   - Item Drop
   - Place Blocking
   - Tree
-  - 
+  - World Object
   - 
   - 
   - 
@@ -49,6 +49,9 @@ TagManager:
     locked: 0
   - name: Tree
     uniqueID: 2483509607
+    locked: 0
+  - name: World Object
+    uniqueID: 2787119611
     locked: 0
   - name: Player
     uniqueID: 1252974933
