@@ -27,6 +27,8 @@ MonoBehaviour:
   stone: {fileID: 11400000, guid: 033f9f99abdf8ac40ab7516e8fc480ea, type: 2}
   ores:
   - {fileID: 11400000, guid: 73dd9bc61f1ace54ea6c942de33c7c91, type: 2}
+  - {fileID: 11400000, guid: 73dd9bc61f1ace54ea6c942de33c7c91, type: 2}
+  - {fileID: 11400000, guid: 73dd9bc61f1ace54ea6c942de33c7c91, type: 2}
   entranceCount: 8
   entranceLength: 160
   entranceRadius: 3

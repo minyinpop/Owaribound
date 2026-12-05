@@ -19,7 +19,7 @@ MonoBehaviour:
   miningTime: 1.5
   dropItem: {fileID: 11400000, guid: e1cefa05ced190d41976f3768819ed3b, type: 2}
   dropAmount: 1
-  minDepth: 5
-  maxDepth: 60
+  minDepth: 20
+  maxDepth: 40
   scale: 0.15
   threshold: 0.75

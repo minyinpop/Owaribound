@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Earth Grass
   m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Block.Grass.GrassConfig
   blockType: 1001
-  blockTile: {fileID: 11400000, guid: 10b76a59d517a03438fbbab3526ae23f, type: 2}
+  blockTile: {fileID: 11400000, guid: 042655c50f6883d42bcc3c8a89eb1b3d, type: 2}
   wallType: 1001
   wallTile: {fileID: 11400000, guid: 43e4d7330cb29764591d90e34cb11f07, type: 2}
   miningTime: 0.5
