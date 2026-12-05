@@ -114,7 +114,7 @@ namespace World
         {
             var config = configs[data.configIndex];
             var view = Instantiate(viewPrefab, transform);
-            view.Setup(data.origin, configs[data.configIndex]);
+            view.Setup(data.origin, config);
             views.Add(data.origin, view);
 
             foreach (var cell in GetCells(data.origin, config.Size))
