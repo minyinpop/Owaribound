@@ -1251,7 +1251,7 @@ MonoBehaviour:
   recoverDelay: 3
   placeBlockingLayer:
     serializedVersion: 2
-    m_Bits: 264
+    m_Bits: 1288
 --- !u!114 &288021479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1282,7 +1282,7 @@ MonoBehaviour:
   fallingTreePrefab: {fileID: 6683485418157296892, guid: bf324d84301760345993cea2e5513f52, type: 3}
   treeLayer:
     serializedVersion: 2
-    m_Bits: 1536
+    m_Bits: 512
 --- !u!114 &288021481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1300,7 +1300,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a4332ab531eaee44aef11f9f831aa5e, type: 2}
   blockingLayer:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 1536
 --- !u!1001 &340264596
 PrefabInstance:
   m_ObjectHideFlags: 0
