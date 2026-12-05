@@ -1047,6 +1047,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.CraftController
   recipes:
   - {fileID: 11400000, guid: 4d952157f5e654442803f33db8bae0a0, type: 2}
+  - {fileID: 11400000, guid: b5a4dfd809dd0db41a5bb3fd96db28fe, type: 2}
+  stationRange: {x: 16, y: 10}
+  objectLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  detectInterval: 0.2
 --- !u!1001 &285955298
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1298,6 +1304,7 @@ MonoBehaviour:
   viewPrefab: {fileID: -5362736385410860075, guid: b52f52268d186ce4f88499ac8958b69c, type: 3}
   configs:
   - {fileID: 11400000, guid: 3a4332ab531eaee44aef11f9f831aa5e, type: 2}
+  - {fileID: 11400000, guid: 192fb8911d822a546aef657729422971, type: 2}
   blockingLayer:
     serializedVersion: 2
     m_Bits: 1536
