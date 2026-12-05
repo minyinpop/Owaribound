@@ -36,7 +36,7 @@ namespace World
             var index = configs.IndexOf(config);
             if (index < 0) return false;
 
-            var origin = new Vector2Int(cell.x - (config.Size.x - 1) / 2, cell.y);
+            var origin = new Vector2Int(cell.x, cell.y);
             if (!CanPlace(origin, config)) return false;
 
             var data = new WorldObjectData

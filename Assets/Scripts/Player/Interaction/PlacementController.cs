@@ -53,7 +53,7 @@ namespace Player.Interaction
             {
                 if (playerController.Input.IsPrimaryHeld)
                     placed = worldSystem.TryPlaceBlock(cell, item.PlaceBlock);
-                else
+                else if (playerController.Input.IsSecondaryHeld)
                     placed = worldSystem.TryPlaceWall(cell, item.PlaceBlock);
             }
 
