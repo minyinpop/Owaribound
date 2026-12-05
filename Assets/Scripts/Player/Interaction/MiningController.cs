@@ -68,6 +68,13 @@ namespace Player.Interaction
 
             if (waitForRelease) return;
             if (!cursorController.InReach) return;
+
+            if (layer == WorldLayer.Block && worldSystem.WorldObjectSystem.TryGetObject(cursorController.Cell, out var origin))
+            {
+                worldSystem.WorldObjectSystem.ApplyDamage(origin, miningPower * Time.deltaTime);
+                return;
+            }
+
             if (layer == WorldLayer.Block && worldSystem.WorldTreeSystem.TryGetTree(cursorController.MouseWorldPos, cursorController.Cell, out var root))
             {
                 worldSystem.WorldTreeSystem.ApplyDamage(root, cursorController.Cell.y, transform.position.x, miningPower * Time.deltaTime);

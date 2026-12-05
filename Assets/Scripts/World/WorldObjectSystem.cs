@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using World.Configs.Blocks;
 using World.Configs.Objects;
 using World.Data;
 using World.Object;
@@ -19,10 +20,23 @@ namespace World
 
         private WorldSystem worldSystem;
         private readonly Dictionary<Vector2Int, WorldObjectView> views = new();
+        private readonly Dictionary<Vector2Int, Vector2Int> cellToOrigin = new();
+        private readonly Dictionary<Vector2Int, float> damages = new();
 
         private void Awake()
         {
             worldSystem = GetComponent<WorldSystem>();
+        }
+
+        private void Start()
+        {
+            worldSystem.OnBlockBroken += HandleBlockBroken;
+        }
+
+        private void OnDestroy()
+        {
+            if (worldSystem)
+                worldSystem.OnBlockBroken -= HandleBlockBroken;
         }
 
         /// <summary>
@@ -98,9 +112,131 @@ namespace World
         /// <param name="data"> 物件的資料 </param>
         private void Spawn(WorldObjectData data)
         {
+            var config = configs[data.configIndex];
             var view = Instantiate(viewPrefab, transform);
             view.Setup(data.origin, configs[data.configIndex]);
             views.Add(data.origin, view);
+
+            foreach (var cell in GetCells(data.origin, config.Size))
+                cellToOrigin[cell] = data.origin;
+        }
+
+        /// <summary>
+        /// 用於檢查這一格是否有物件
+        /// </summary>
+        /// <param name="cell"> 要檢查的格子 </param>
+        /// <param name="origin"> 回傳物件左下的格子 </param>
+        /// <returns> 是否有物件 </returns>
+        public bool TryGetObject(Vector3Int cell, out Vector2Int origin)
+        {
+            return cellToOrigin.TryGetValue((Vector2Int)cell, out origin);
+        }
+
+        /// <summary>
+        /// 用於計算挖掘物件的方法
+        /// </summary>
+        /// <param name="origin"> 物件左下角的格子 </param>
+        /// <param name="amount"> 挖掘時長 </param>
+        public void ApplyDamage(Vector2Int origin, float amount)
+        {
+            if (!TryGetData(origin, out _, out _, out var config)) return;
+            
+            damages.TryGetValue(origin, out var damage);
+            damage += amount;
+
+            if (damage >= config.MiningTime)
+            {
+                Remove(origin);
+                return;
+            }
+
+            damages[origin] = damage;
+        }
+
+        /// <summary>
+        /// 用於移除物件，並在物件的中心點生成掉落物
+        /// </summary>
+        /// <param name="origin"> 物件的左下角格子位置 </param>
+        private void Remove(Vector2Int origin)
+        {
+            if (!TryGetData(origin, out var index, out var data, out var config)) return;
+            
+            #region 移除資料
+                worldSystem.WorldData.Objects.RemoveAt(index);
+                damages.Remove(origin);
+                
+                foreach (var cell in GetCells(origin, config.Size))
+                    cellToOrigin.Remove(cell);
+            #endregion
+            
+            #region 移除外觀
+                if (views.Remove(origin, out var view))
+                    Destroy(view.gameObject);
+            #endregion
+            
+            #region 生成掉落物
+                if (config.DropItem)
+                {
+                    var center = (Vector2)origin + (Vector2)config.Size / 2;
+                    worldSystem.WorldItemDropSystem.Spawn(config.DropItem, 1, center);
+                }
+            #endregion
+        }
+
+        /// <summary>
+        /// 用於方塊被挖掉時，讓依賴這格地板的物件跟著掉落
+        /// </summary>
+        /// <param name="cell"> 被挖掉的方塊位置 </param>
+        /// <param name="blockConfig"> 被挖掉的方塊設定 </param>
+        private void HandleBlockBroken(Vector3Int cell, BlockConfig blockConfig)
+        {
+            var above = cell + Vector3Int.up;
+            
+            if (!TryGetObject(above, out var origin)) return;
+            if (origin.y != above.y) return;
+
+            if (!TryGetData(origin, out _, out _, out var config)) return;
+            if (!config.RequiresGround) return;
+
+            Remove(origin);
+        }
+
+        /// <summary>
+        /// 用於找尋這個物件的資料
+        /// </summary>
+        /// <param name="origin"> 用來找尋的格子 </param>
+        /// <param name="index"> 輸出這個物件在 WorldObjectData 裡的索引 </param>
+        /// <param name="data"> 輸出這個物件的參數 </param>
+        /// <param name="config"> 輸出這個物件的資料 </param>
+        /// <returns> 回傳是否獲取物件 </returns>
+        private bool TryGetData(Vector2Int origin, out int index, out WorldObjectData data, out WorldObjectConfig config)
+        {
+            var objects = worldSystem.WorldData.Objects;
+            index = objects.FindIndex(o => o.origin == origin);
+
+            if (index < 0)
+            {
+                data = default;
+                config = null;
+                return false;
+            }
+
+            data = objects[index];
+            config = configs[data.configIndex];
+            return true;
+        }
+
+        /// <summary>
+        /// 用於列出物件所占用的格子
+        /// </summary>
+        /// <param name="origin"> 該物件的左下角位置 </param>
+        /// <param name="size"> 該物件的大小 </param>
+        /// <returns> 回傳這個物件所占的格數 </returns>
+        private static IEnumerable<Vector2Int> GetCells(Vector2Int origin, Vector2Int size)
+        {
+            for (var x = 0; x < size.x; x++)
+            for (var y = 0; y < size.y; y++)
+                yield return new Vector2Int(origin.x + x, origin.y + y);
         }
     }
 }
