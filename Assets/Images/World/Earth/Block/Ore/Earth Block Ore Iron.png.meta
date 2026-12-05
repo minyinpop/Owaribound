@@ -105,7 +105,7 @@ TextureImporter:
       name: Earth Block Ore Iron_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 8
         y: 8
         width: 8
         height: 8
@@ -128,7 +128,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 8
-        y: 8
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -171,8 +171,8 @@ TextureImporter:
       name: Earth Block Ore Iron_3
       rect:
         serializedVersion: 2
-        x: 24
-        y: 8
+        x: 16
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -193,8 +193,8 @@ TextureImporter:
       name: Earth Block Ore Iron_4
       rect:
         serializedVersion: 2
-        x: 32
-        y: 8
+        x: 8
+        y: 0
         width: 8
         height: 8
       alignment: 0
@@ -216,7 +216,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 40
-        y: 8
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -237,8 +237,8 @@ TextureImporter:
       name: Earth Block Ore Iron_6
       rect:
         serializedVersion: 2
-        x: 48
-        y: 8
+        x: 16
+        y: 0
         width: 8
         height: 8
       alignment: 0
@@ -259,8 +259,8 @@ TextureImporter:
       name: Earth Block Ore Iron_7
       rect:
         serializedVersion: 2
-        x: 56
-        y: 8
+        x: 48
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -281,7 +281,7 @@ TextureImporter:
       name: Earth Block Ore Iron_8
       rect:
         serializedVersion: 2
-        x: 64
+        x: 0
         y: 8
         width: 8
         height: 8
@@ -303,8 +303,8 @@ TextureImporter:
       name: Earth Block Ore Iron_9
       rect:
         serializedVersion: 2
-        x: 72
-        y: 8
+        x: 0
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -325,7 +325,7 @@ TextureImporter:
       name: Earth Block Ore Iron_10
       rect:
         serializedVersion: 2
-        x: 80
+        x: 24
         y: 8
         width: 8
         height: 8
@@ -347,8 +347,8 @@ TextureImporter:
       name: Earth Block Ore Iron_11
       rect:
         serializedVersion: 2
-        x: 88
-        y: 8
+        x: 24
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -369,8 +369,8 @@ TextureImporter:
       name: Earth Block Ore Iron_12
       rect:
         serializedVersion: 2
-        x: 96
-        y: 8
+        x: 0
+        y: 0
         width: 8
         height: 8
       alignment: 0
@@ -391,8 +391,8 @@ TextureImporter:
       name: Earth Block Ore Iron_13
       rect:
         serializedVersion: 2
-        x: 104
-        y: 8
+        x: 32
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -413,8 +413,8 @@ TextureImporter:
       name: Earth Block Ore Iron_14
       rect:
         serializedVersion: 2
-        x: 112
-        y: 8
+        x: 24
+        y: 0
         width: 8
         height: 8
       alignment: 0
@@ -435,8 +435,8 @@ TextureImporter:
       name: Earth Block Ore Iron_15
       rect:
         serializedVersion: 2
-        x: 120
-        y: 8
+        x: 56
+        y: 16
         width: 8
         height: 8
       alignment: 0
@@ -457,8 +457,8 @@ TextureImporter:
       name: Earth Block Ore Iron_16
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 32
+        y: 8
         width: 8
         height: 8
       alignment: 0
@@ -479,8 +479,8 @@ TextureImporter:
       name: Earth Block Ore Iron_17
       rect:
         serializedVersion: 2
-        x: 8
-        y: 0
+        x: 40
+        y: 8
         width: 8
         height: 8
       alignment: 0
@@ -493,6 +493,72 @@ TextureImporter:
       bones: []
       spriteID: fe91ec8532be9854d9a8524f594641a0
       internalID: -1827725204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth Block Ore Iron_C4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ebb3332e3be4f969f7d316ac1590473
+      internalID: 804954136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth Block Ore Iron_C5
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d198ef0c895424e956b3ff6ff1a5e35
+      internalID: -2035936000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth Block Ore Iron_C6
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37e2de7b4d4a4a039962f620faa4cd2b
+      internalID: -271813205
       vertices: []
       indices: 
       edges: []
@@ -511,7 +577,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":16.0,"y":2.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":3.0},"gridSpriteSize":{"x":8.0,"y":8.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Earth Block Ore Iron_0: -1531776477
       Earth Block Ore Iron_1: -1227248650
@@ -531,6 +597,9 @@ TextureImporter:
       Earth Block Ore Iron_7: -1807675634
       Earth Block Ore Iron_8: 733735940
       Earth Block Ore Iron_9: 1137077406
+      Earth Block Ore Iron_C4: 804954136
+      Earth Block Ore Iron_C5: -2035936000
+      Earth Block Ore Iron_C6: -271813205
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

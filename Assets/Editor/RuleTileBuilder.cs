@@ -21,7 +21,7 @@ namespace Editor
         };
 
         [MenuItem("Assets/Owaribound/Create Ground Rule Tile")]
-        private static void CreateGround() => CreateForSelection<GroundRuleTile>(Tile.ColliderType.Grid);
+        private static void CreateGround() => CreateForSelection<BlockRuleTile>(Tile.ColliderType.Grid);
 
         [MenuItem("Assets/Owaribound/Create Wall Rule Tile")]
         private static void CreateWall() => CreateForSelection<WallRuleTile>(Tile.ColliderType.None);
