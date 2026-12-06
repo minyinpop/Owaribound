@@ -97,7 +97,7 @@ namespace World.Light
                     EnqueueIfLit(x, yMax + 1);
                 }
                 
-                for (var y = xMin - 1; y <= xMax + 1; y++)
+                for (var y = yMin; y <= yMax; y++)
                 {
                     EnqueueIfLit(xMin - 1, y);
                     EnqueueIfLit(xMax + 1, y);
