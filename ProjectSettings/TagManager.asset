@@ -68,6 +68,9 @@ TagManager:
   - name: Mining Cursor
     uniqueID: 155303367
     locked: 0
+  - name: Light
+    uniqueID: 90050081
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

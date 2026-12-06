@@ -13,6 +13,8 @@ namespace World
     [RequireComponent(typeof(WorldDamageSystem))]
     [RequireComponent(typeof(WorldItemDropSystem))]
     [RequireComponent(typeof(WorldTreeSystem))]
+    [RequireComponent(typeof(WorldObjectSystem))]
+    [RequireComponent(typeof(WorldLightSystem))]
     public sealed class WorldSystem : MonoBehaviour
     {
         [field: Header("自身系統")]
@@ -30,6 +32,9 @@ namespace World
 
         [field: SerializeField] private WorldObjectSystem worldObjectSystem;
                                 public WorldObjectSystem WorldObjectSystem => worldObjectSystem;
+                                
+        [field: SerializeField] private WorldLightSystem worldLightSystem;
+                                public WorldLightSystem WorldLightSystem => worldLightSystem;
 
         // ================================
         
@@ -100,7 +105,7 @@ namespace World
         }
         
         /// <summary>
-        /// 用來查詢這一格是什麼方塊
+        /// 用於查詢這一格是什麼方塊
         /// </summary>
         /// <param name="cell"> 要被查詢的位置 </param>
         /// <returns> 回傳該位置的方塊資料，如果是空氣或是地圖外，將會回傳 null </returns>
@@ -111,7 +116,7 @@ namespace World
         }
 
         /// <summary>
-        /// 用來查詢這一格的背景牆是什麼
+        /// 用於查詢這一格的背景牆是什麼
         /// </summary>
         /// <param name="cell"> 要被查詢的位置 </param>
         /// <returns> 回傳該位置的背景牆資料，如果是空氣或是地圖外，將會回傳 null </returns>
@@ -122,7 +127,7 @@ namespace World
         }
 
         /// <summary>
-        /// 專門負責處理要被破壞掉的方塊
+        /// 用於負責處理要被破壞掉的方塊
         /// </summary>
         /// <param name="cell"> 要被破壞的位置 </param>
         /// <returns> 回傳是否成功破壞 </returns>
@@ -139,7 +144,7 @@ namespace World
         }
 
         /// <summary>
-        /// 專門負責處理要被破壞掉的背景牆
+        /// 用於負責處理要被破壞掉的背景牆
         /// </summary>
         /// <param name="cell"> 要被破壞的位置 </param>
         /// <returns> 回傳是否成功破壞 </returns>
@@ -157,7 +162,7 @@ namespace World
         }
 
         /// <summary>
-        /// 專門負責處理要被放置的方塊
+        /// 用於負責處理要被放置的方塊
         /// </summary>
         /// <param name="cell"> 要被放置的位置 </param>
         /// <param name="blockConfig"> 要被放置的方塊 </param>
@@ -180,7 +185,7 @@ namespace World
         }
 
         /// <summary>
-        /// 專門負責處理要被放置的背景牆
+        /// 用於負責處理要被放置的背景牆
         /// </summary>
         /// <param name="cell"> 要被放置的位置 </param>
         /// <param name="blockConfig"> 要被放置的背景牆 </param>
@@ -233,7 +238,7 @@ namespace World
         }
 
         /// <summary>
-        /// 檢查格子是否已經有方塊了
+        /// 用於檢查格子是否已經有方塊了
         /// </summary>
         /// <param name="cell"> 要被檢查的格子 </param>
         /// <returns> 回傳是否有方塊 </returns>
@@ -245,7 +250,7 @@ namespace World
         }
 
         /// <summary>
-        /// 檢查格子是否已經有背景牆了
+        /// 用於檢查格子是否已經有背景牆了
         /// </summary>
         /// <param name="cell"> 要被檢查的格子 </param>
         /// <returns> 回傳是否有背景牆 </returns>
@@ -256,7 +261,7 @@ namespace World
         }
 
         /// <summary>
-        /// 檢查格子是否有實體擋住
+        /// 用於檢查格子是否有實體擋住
         /// </summary>
         /// <param name="cell"> 要被檢查的格子 </param>
         /// <returns> 回傳是否被擋住 </returns>
@@ -268,7 +273,7 @@ namespace World
         }
 
         /// <summary>
-        /// 檢查是否有草地，如果有，就把草地變成泥土方塊
+        /// 用於檢查是否有草地，如果有，就把草地變成泥土方塊
         /// </summary>
         /// <param name="cell"> 要被檢查的格子 </param>
         private void CoverGrass(Vector3Int cell)

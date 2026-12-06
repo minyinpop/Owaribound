@@ -34,6 +34,8 @@ namespace World.Generator
             
             worldSystem.WorldTreeSystem.SpawnAll();
             
+            worldSystem.WorldLightSystem.CalculateAll();
+            
             SpawnPlayer(worldSystem.WorldConfig.Width / 2);
         }
     }
