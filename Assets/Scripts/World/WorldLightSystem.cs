@@ -86,12 +86,15 @@ namespace World
         /// </summary>
         private void ApplyAll()
         {
-            var levels = lightCalculator.Levels;
+            var colors = lightCalculator.Colors;
             var width = texture.width;
             
             for (var y = 0; y < texture.height; y++)
-                for (var x = 0; x < width; x++)
-                    pixels[y * width + x] = new Color32(0, 0, 0, (byte)(255 - levels[x, y]));
+            for (var x = 0; x < width; x++)
+            {
+                var c = colors[x, y];
+                pixels[y * width + x] = new Color32(c.r, c.g, c.b, 255);
+            }
             
             texture.SetPixels32(pixels);
             texture.Apply();
@@ -103,12 +106,15 @@ namespace World
         /// <param name="rect"> 更新範圍 </param>
         private void ApplyRect(RectInt rect)
         {
-            var levels = lightCalculator.Levels;
+            var colors = lightCalculator.Colors;
             var width = texture.width;
             
             for (var y = rect.yMin; y < rect.yMax; y++)
             for (var x = rect.xMin; x < rect.xMax; x++)
-                pixels[y * width + x] = new Color32(0, 0, 0, (byte)(255 - levels[x, y]));
+            {
+                var c = colors[x, y];
+                pixels[y * width + x] = new Color32(c.r, c.g, c.b, 255);
+            }
 
             texture.SetPixels32(pixels);
             texture.Apply();

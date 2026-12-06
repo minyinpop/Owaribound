@@ -8,9 +8,9 @@ namespace World.Light
     public sealed class LightCalculator
     {
         /// <summary>
-        /// 每一格的亮度（0 = 全黑，255 = 全亮）
+        /// 每一格的光的顏色（使用 RGB 配色）
         /// </summary>
-        public byte[,] Levels { get; }
+        public Color32[,] Colors { get; }
 
         private readonly WorldData data;
         private readonly byte maxLight;
@@ -24,7 +24,7 @@ namespace World.Light
             this.maxLight = maxLight;
             this.airFalloff = airFalloff;
             this.solidFalloff = solidFalloff;
-            Levels = new byte[data.Width, data.Height];
+            Colors = new Color32[data.Width, data.Height];
         }
 
         /// <summary>
@@ -32,17 +32,16 @@ namespace World.Light
         /// </summary>
         public void CalculateAll()
         {
-            Array.Clear(Levels, 0, Levels.Length);
+            Array.Clear(Colors, 0, Colors.Length);
             queue.Clear();
             
-            // TODO 陽光的計算需要更改
             #region 陽光：從天空往下照，碰到方塊或背景牆就停止
                 for (var x = 0; x < data.Width; x++)
                 for (var y = data.Height - 1; y >= 0; y--)
                 {
                     if (!IsOpenSky(x, y)) break;
 
-                    Levels[x, y] = maxLight;
+                    Colors[x, y] = new Color32(maxLight, maxLight, maxLight, 255);
                     queue.Enqueue(new Vector2Int(x, y));
                 }
             #endregion
@@ -73,7 +72,7 @@ namespace World.Light
             #region 清空範圍內的亮度
                 for (var x = xMin; x <= xMax; x++)
                 for (var y = yMin; y <= yMax; y++)
-                    Levels[x, y] = 0;
+                    Colors[x, y] = default;
 
                 queue.Clear();
             #endregion
@@ -85,7 +84,7 @@ namespace World.Light
                     if (!IsOpenSky(x, y)) break;
                     if (y > yMax) continue;
 
-                    Levels[x, y] = maxLight;
+                    Colors[x, y] = new Color32(maxLight, maxLight, maxLight, 255);
                     queue.Enqueue(new Vector2Int(x, y));
                 }
             #endregion
@@ -128,12 +127,12 @@ namespace World.Light
             while (queue.Count > 0)
             {
                 var cell = queue.Dequeue();
-                var level = Levels[cell.x, cell.y];
+                var color = Colors[cell.x, cell.y];
 
-                TrySpread(cell.x + 1, cell.y, level);
-                TrySpread(cell.x - 1, cell.y, level);
-                TrySpread(cell.x, cell.y + 1, level);
-                TrySpread(cell.x, cell.y - 1, level);
+                TrySpread(cell.x + 1, cell.y, color);
+                TrySpread(cell.x - 1, cell.y, color);
+                TrySpread(cell.x, cell.y + 1, color);
+                TrySpread(cell.x, cell.y - 1, color);
             }
         }
 
@@ -143,17 +142,23 @@ namespace World.Light
         /// <param name="x"> 要更新的 X 格 </param>
         /// <param name="y"> 要更新的 Y 格 </param>
         /// <param name="from"> 原本的亮度參數 </param>
-        private void TrySpread(int x, int y, byte from)
+        private void TrySpread(int x, int y, Color32 from)
         {
             if (!data.InBounds(x, y)) return;
 
             var falloff = data.Blocks[x, y] == BlockType.Air ? airFalloff : solidFalloff;
-            if (from <= falloff) return;
+            var r = Fade(from.r, falloff);
+            var g = Fade(from.g, falloff);
+            var b = Fade(from.b, falloff);
 
-            var next = (byte)(from - falloff);
-            if (next <= Levels[x, y]) return;
+            var current = Colors[x, y];
+            if (r <= current.r && g <= current.g && b <= current.b) return;
 
-            Levels[x, y] = next;
+            Colors[x, y] = new Color32(
+                (byte)Mathf.Max(r, current.r),
+                (byte)Mathf.Max(g, current.g),
+                (byte)Mathf.Max(b, current.b),
+                255);
             queue.Enqueue(new Vector2Int(x, y));
         }
 
@@ -165,9 +170,22 @@ namespace World.Light
         private void EnqueueIfLit(int x, int y)
         {
             if (!data.InBounds(x, y)) return;
-            if (Levels[x, y] == 0) return;
+            
+            var c = Colors[x, y];
+            if (c is { r: 0, g: 0, b: 0 }) return;
             
             queue.Enqueue(new Vector2Int(x, y));
+        }
+
+        /// <summary>
+        /// 用於計算這個通道的顏色
+        /// </summary>
+        /// <param name="value"> 當前通道的參數 </param>
+        /// <param name="falloff"> 衰減的數值 </param>
+        /// <returns> 回傳計算結果 </returns>
+        private byte Fade(byte value, byte falloff)
+        {
+            return value > falloff ? (byte)(value - falloff) : (byte)0;
         }
     }
 }
