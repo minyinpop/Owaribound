@@ -157,6 +157,9 @@ namespace World
 
             foreach (var cell in GetCells(data.origin, config.Size))
                 cellToOrigin[cell] = data.origin;
+            
+            if (config.EmitsLight)
+                worldSystem.WorldLightSystem.AddSource(data.origin + config.LightOffset, config.LightColor);
         }
 
         /// <summary>
