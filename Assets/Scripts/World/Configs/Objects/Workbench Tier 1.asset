@@ -18,3 +18,7 @@ MonoBehaviour:
   miningTime: 1
   dropItem: {fileID: 11400000, guid: 490f2951996dae84baa218f9518a547b, type: 2}
   station: {fileID: 11400000, guid: 57f027c6af2da064fbe5023c666043f3, type: 2}
+  lightColor:
+    serializedVersion: 2
+    rgba: 4278190335
+  lightOffset: {x: 0, y: 0}

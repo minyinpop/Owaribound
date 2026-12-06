@@ -17,6 +17,7 @@ namespace World.Light
         private readonly byte airFalloff;
         private readonly byte solidFalloff;
         private readonly Queue<Vector2Int> queue = new();
+        private readonly Dictionary<Vector2Int, Color32> sources = new();
 
         public LightCalculator(WorldData data, byte maxLight, byte airFalloff, byte solidFalloff)
         {
@@ -26,6 +27,8 @@ namespace World.Light
             this.solidFalloff = solidFalloff;
             Colors = new Color32[data.Width, data.Height];
         }
+        
+        // ================================
 
         /// <summary>
         /// 用於重新計算整個世界的光照
@@ -45,15 +48,20 @@ namespace World.Light
                     queue.Enqueue(new Vector2Int(x, y));
                 }
             #endregion
+            
+            #region 點光源
+            foreach (var (cell, color) in sources)
+                ApplySource(cell, color);
+            #endregion
 
             Spread();
         }
 
         /// <summary>
-        /// 
+        /// 用於重新計算一定範圍內的光照
         /// </summary>
-        /// <param name="changed"></param>
-        /// <returns></returns>
+        /// <param name="changed"> 要處裡的範圍 </param>
+        /// <returns> 回傳新的光照參數 </returns>
         public RectInt Recalculate(Vector2Int changed)
         {
             var radius = maxLight / airFalloff + 1;
@@ -89,6 +97,16 @@ namespace World.Light
                 }
             #endregion
             
+            #region 範圍內的點光源
+                foreach (var (cell, color) in sources)
+                {
+                    if (cell.x < xMin || cell.x > xMax) continue;
+                    if (cell.y < yMin || cell.y > yMax) continue;
+                    
+                    ApplySource(cell, color);
+                }
+            #endregion
+            
             #region 外圍一圈的光當作外面流進來的來源
                 for (var x = xMin - 1; x <= xMax + 1; x++)
                 {
@@ -107,6 +125,27 @@ namespace World.Light
 
             return new RectInt(xMin, yMin, xMax - xMin + 1, yMax - yMin + 1);
         }
+
+        /// <summary>
+        /// 設定一個點光源（使用 Recalculate 做更新）
+        /// </summary>
+        /// <param name="cell"> 光源所在的格子 </param>
+        /// <param name="color"> 光的顏色與強度 </param>
+        public void SetSource(Vector2Int cell, Color32 color)
+        {
+            sources[cell] = color;
+        }
+
+        /// <summary>
+        /// 移除一個點光源（使用 Recalculate 做更新）
+        /// </summary>
+        /// <param name="cell"> 光源所在的格子 </param>
+        public void RemoveSource(Vector2Int cell)
+        {
+            sources.Remove(cell);
+        }
+
+        // ================================
 
         /// <summary>
         /// 用於判斷這一格是否為露天（沒有方塊與背景牆）
@@ -186,6 +225,22 @@ namespace World.Light
         private byte Fade(byte value, byte falloff)
         {
             return value > falloff ? (byte)(value - falloff) : (byte)0;
+        }
+
+        /// <summary>
+        /// 把光源給套用到這一格，並加入到擴散的佇列
+        /// </summary>
+        /// <param name="cell"> 要被改動的格子 </param>
+        /// <param name="color"> 該格子的光照顏色 </param>
+        private void ApplySource(Vector2Int cell, Color32 color)
+        {
+            var current = Colors[cell.x, cell.y];
+            Colors[cell.x, cell.y] = new Color32(
+                (byte)Mathf.Max(color.r, current.r),
+                (byte)Mathf.Max(color.g, current.g),
+                (byte)Mathf.Max(color.b, current.b),
+                255);
+            queue.Enqueue(cell);
         }
     }
 }

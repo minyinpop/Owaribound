@@ -40,5 +40,18 @@ namespace World.Configs.Objects
         [field: Tooltip("這個物件屬於哪一個工作站，空著代表不是工作站")]
         [field: SerializeField] private StationConfig station;
                                 public StationConfig Station => station;
+                                
+        // ================================
+        
+        [field: Header("發光設定")]
+        [field: Tooltip("物件發出光的顏色，顏色越暗亮度越低，黑色代表不發光")]
+        [field: SerializeField] private Color32 lightColor = new(0, 0, 0, 255);
+                                public Color32 LightColor => lightColor;
+        
+        [field: Tooltip("光源位在物件的哪一格（基準點為 (0, 0)）")]
+        [field: SerializeField] private Vector2Int lightOffset;
+                                public Vector2Int LightOffset => lightOffset;
+
+        public bool EmitsLight => lightColor.r > 0 || lightColor.g > 0 || lightColor.b > 0;
     }
 }

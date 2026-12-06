@@ -22,6 +22,8 @@ namespace World
         private readonly Dictionary<Vector2Int, WorldObjectView> views = new();
         private readonly Dictionary<Vector2Int, Vector2Int> cellToOrigin = new();
         private readonly Dictionary<Vector2Int, float> damages = new();
+        
+        // ================================
 
         private void Awake()
         {
@@ -38,6 +40,8 @@ namespace World
             if (worldSystem)
                 worldSystem.OnBlockBroken -= HandleBlockBroken;
         }
+        
+        // ================================
 
         /// <summary>
         /// 用於嘗試放置物件
@@ -62,6 +66,40 @@ namespace World
             Spawn(data);
             return true;
         }
+        
+        /// <summary>
+        /// 用於檢查這一格是否有物件
+        /// </summary>
+        /// <param name="cell"> 要檢查的格子 </param>
+        /// <param name="origin"> 回傳物件左下的格子 </param>
+        /// <returns> 是否有物件 </returns>
+        public bool TryGetObject(Vector3Int cell, out Vector2Int origin)
+        {
+            return cellToOrigin.TryGetValue((Vector2Int)cell, out origin);
+        }
+
+        /// <summary>
+        /// 用於計算挖掘物件的方法
+        /// </summary>
+        /// <param name="origin"> 物件左下角的格子 </param>
+        /// <param name="amount"> 挖掘時長 </param>
+        public void ApplyDamage(Vector2Int origin, float amount)
+        {
+            if (!TryGetData(origin, out _, out _, out var config)) return;
+            
+            damages.TryGetValue(origin, out var damage);
+            damage += amount;
+
+            if (damage >= config.MiningTime)
+            {
+                Remove(origin);
+                return;
+            }
+
+            damages[origin] = damage;
+        }
+        
+        // ================================
 
         /// <summary>
         /// 用於偵測是否有條件可以擺下這個物件
@@ -122,38 +160,6 @@ namespace World
         }
 
         /// <summary>
-        /// 用於檢查這一格是否有物件
-        /// </summary>
-        /// <param name="cell"> 要檢查的格子 </param>
-        /// <param name="origin"> 回傳物件左下的格子 </param>
-        /// <returns> 是否有物件 </returns>
-        public bool TryGetObject(Vector3Int cell, out Vector2Int origin)
-        {
-            return cellToOrigin.TryGetValue((Vector2Int)cell, out origin);
-        }
-
-        /// <summary>
-        /// 用於計算挖掘物件的方法
-        /// </summary>
-        /// <param name="origin"> 物件左下角的格子 </param>
-        /// <param name="amount"> 挖掘時長 </param>
-        public void ApplyDamage(Vector2Int origin, float amount)
-        {
-            if (!TryGetData(origin, out _, out _, out var config)) return;
-            
-            damages.TryGetValue(origin, out var damage);
-            damage += amount;
-
-            if (damage >= config.MiningTime)
-            {
-                Remove(origin);
-                return;
-            }
-
-            damages[origin] = damage;
-        }
-
-        /// <summary>
         /// 用於移除物件，並在物件的中心點生成掉落物
         /// </summary>
         /// <param name="origin"> 物件的左下角格子位置 </param>
@@ -180,6 +186,11 @@ namespace World
                     var center = (Vector2)origin + (Vector2)config.Size / 2;
                     worldSystem.WorldItemDropSystem.Spawn(config.DropItem, 1, center);
                 }
+            #endregion
+            
+            #region 移除光源
+                if (config.EmitsLight)
+                    worldSystem.WorldLightSystem.RemoveSource(origin + config.LightOffset);
             #endregion
         }
 

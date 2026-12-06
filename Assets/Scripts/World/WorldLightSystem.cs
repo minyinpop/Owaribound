@@ -24,6 +24,8 @@ namespace World
         private LightCalculator lightCalculator;
         private Texture2D texture;
         private Color32[] pixels;
+        
+        // ================================
 
         private void Awake()
         {
@@ -45,6 +47,8 @@ namespace World
             worldSystem.OnWallBroken -= HandleCellChanged;
             worldSystem.OnWallPlaced -= HandleCellChanged;
         }
+        
+        // ================================
 
         /// <summary>
         /// 用於重新計算整個世界的光照，並更新畫面
@@ -59,6 +63,33 @@ namespace World
             CreateTexture(data.Width, data.Height);
             ApplyAll();
         }
+
+        /// <summary>
+        /// 加入一個點光源，並更新附近的光照
+        /// </summary>
+        /// <param name="cell"> 光源所在的格子 </param>
+        /// <param name="color"> 光的顏色 </param>
+        public void AddSource(Vector2Int cell, Color32 color)
+        {
+            if (lightCalculator == null) return;
+            
+            lightCalculator.SetSource(cell, color);
+            ApplyRect(lightCalculator.Recalculate(cell));
+        }
+
+        /// <summary>
+        /// 移除一個點光源，並更新附近的光照
+        /// </summary>
+        /// <param name="cell"> 光源所在的格子 </param>
+        public void RemoveSource(Vector2Int cell)
+        {
+            if (lightCalculator == null) return;
+
+            lightCalculator.RemoveSource(cell);
+            ApplyRect(lightCalculator.Recalculate(cell));
+        }
+
+        // ================================
 
         /// <summary>
         /// 用於建立光照貼圖，一格對應一個像素
