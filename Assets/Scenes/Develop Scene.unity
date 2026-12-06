@@ -1046,8 +1046,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.CraftController
   recipes:
-  - {fileID: 11400000, guid: 4d952157f5e654442803f33db8bae0a0, type: 2}
-  - {fileID: 11400000, guid: b5a4dfd809dd0db41a5bb3fd96db28fe, type: 2}
+  - {fileID: 11400000, guid: c91996ed88ca70549938db02cc695946, type: 2}
   stationRange: {x: 16, y: 10}
   objectLayer:
     serializedVersion: 2

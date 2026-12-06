@@ -33,12 +33,16 @@ namespace World
         private void Start()
         {
             worldSystem.OnBlockBroken += HandleBlockBroken;
+            worldSystem.OnWallBroken += HandleWallBroken;
         }
 
         private void OnDestroy()
         {
             if (worldSystem)
+            {
                 worldSystem.OnBlockBroken -= HandleBlockBroken;
+                worldSystem.OnWallBroken -= HandleWallBroken;
+            }
         }
         
         // ================================
@@ -122,17 +126,8 @@ namespace World
                 }
             #endregion
             
-            #region 物件的最底下需要是地板，或是可以支撐的方塊
-                if (config.RequiresGround)
-                {
-                    for (var x = 0; x < config.Size.x; x++)
-                    {
-                        var cx = origin.x + x;
-                        var cy = origin.y - 1;
-                        if (!data.InBounds(cx, cy)) return false;
-                        if (data.Blocks[cx, cy] == BlockType.Air) return false;
-                    }
-                }
+            #region 檢查物件的支撐屬性
+                if (!HasSupport(origin, config)) return false;
             #endregion
 
             #region 不能跟樹或是其它物件重疊
@@ -140,6 +135,58 @@ namespace World
                 var boxSize = (Vector2)config.Size - Vector2.one * .1f;
                 if (Physics2D.OverlapBox(center, boxSize, 0, blockingLayer)) return false;
             #endregion
+
+            return true;
+        }
+
+        /// <summary>
+        /// 用於檢查這個物件是否需要支撐
+        /// </summary>
+        /// <param name="origin"> 放置物件的原點 </param>
+        /// <param name="config"> 物件的設定 </param>
+        /// <returns> 返回是否需要支撐 </returns>
+        private bool HasSupport(Vector2Int origin, WorldObjectConfig config)
+        {
+            if (!config.CanPlaceOnGround && !config.CanAttachToWall) return true;
+            if (config.CanPlaceOnGround && HasGround(origin, config.Size)) return true;
+            if (config.CanAttachToWall && HasWall(origin, config.Size)) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// 用於檢查物件的最底下是否都是可提供支撐的方塊
+        /// </summary>
+        /// <param name="origin"> 放置物件的原點 </param>
+        /// <param name="size"> 物件的大小 </param>
+        /// <returns> 返回是否都是可提供支撐的方塊 </returns>
+        private bool HasGround(Vector2Int origin, Vector2Int size)
+        {
+            var data = worldSystem.WorldData;
+
+            for (var x = 0; x < size.x; x++)
+            {
+                var cx = origin.x + x;
+                var cy = origin.y - 1;
+                if (!data.InBounds(cx, cy)) return false;
+                if (data.Blocks[cx, cy] == BlockType.Air) return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 用於檢查物件的後面是否都是可提供支撐的背景牆
+        /// </summary>
+        /// <param name="origin"> 放置物件的原點 </param>
+        /// <param name="size"> 物件的大小 </param>
+        /// <returns> 返回是否都是可提供支撐的背景牆 </returns>
+        private bool HasWall(Vector2Int origin, Vector2Int size)
+        {
+            var data = worldSystem.WorldData;
+            
+            foreach (var cell in GetCells(origin, size))
+                if (data.Walls[cell.x, cell.y] == WallType.Air)
+                    return false;
 
             return true;
         }
@@ -210,8 +257,22 @@ namespace World
             if (origin.y != above.y) return;
 
             if (!TryGetData(origin, out _, out _, out var config)) return;
-            if (!config.RequiresGround) return;
+            if (HasSupport(origin, config)) return;
 
+            Remove(origin);
+        }
+
+        /// <summary>
+        /// 用於背景牆被挖掉時，讓依賴這格地板的物件跟著掉落
+        /// </summary>
+        /// <param name="cell"> 被挖掉的背景牆位置 </param>
+        /// <param name="blockConfig"> 被挖掉的背景牆設定 </param>
+        private void HandleWallBroken(Vector3Int cell, BlockConfig blockConfig)
+        {
+            if (!TryGetObject(cell, out var origin)) return;
+            if (!TryGetData(origin, out _, out _, out var config)) return;
+            if (HasSupport(origin, config)) return;
+            
             Remove(origin);
         }
 

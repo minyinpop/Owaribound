@@ -19,9 +19,13 @@ namespace World.Configs.Objects
         // ================================
         
         [field: Header("放置設定")]
-        [field: Tooltip("這個家具是否需要地板的支撐")]
-        [field: SerializeField] private bool requiresGround = true;
-                                public bool RequiresGround => requiresGround;
+        [field: Tooltip("這個物件是否可以放置在地板上")]
+        [field: SerializeField] private bool canPlaceOnGround = true;
+                                public bool CanPlaceOnGround => canPlaceOnGround;
+
+        [field: Tooltip("這個物件是否可以放置在牆壁上")]
+        [field: SerializeField] private bool canAttachToWall;
+                                public bool CanAttachToWall => canAttachToWall;
                                 
         // ================================
         

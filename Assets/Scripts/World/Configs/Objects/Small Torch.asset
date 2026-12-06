@@ -10,11 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 08f7e6825e0a4d96ad3c3038599a2aff, type: 3}
-  m_Name: Workbench Tier 2
+  m_Name: Small Torch
   m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Objects.WorldObjectConfig
-  sprite: {fileID: 21300000, guid: d5862900ba9ddaa4f845baf115162956, type: 3}
-  size: {x: 4, y: 2}
-  requiresGround: 1
-  miningTime: 1
-  dropItem: {fileID: 11400000, guid: 5a57f28090739da4a87477bab16f6849, type: 2}
-  station: {fileID: 11400000, guid: c399b5533efdcae419079dbe97738d0c, type: 2}
+  sprite: {fileID: 21300000, guid: d1bf32f19a2670746b7bd071b3513bd4, type: 3}
+  size: {x: 1, y: 1}
+  canPlaceOnGround: 1
+  canAttachToWall: 1
+  miningTime: 0.5
+  dropItem: {fileID: 11400000, guid: 9cf6fcfdd4e033842ac26ec1441aff61, type: 2}
+  station: {fileID: 0}
+  lightColor:
+    serializedVersion: 2
+    rgba: 4283476735
+  lightOffset: {x: 0, y: 0}
