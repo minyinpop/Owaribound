@@ -1,4 +1,5 @@
 using UnityEngine;
+using World.Configs.Blocks;
 using World.Light;
 
 namespace World
@@ -27,6 +28,22 @@ namespace World
         private void Awake()
         {
             worldSystem = GetComponent<WorldSystem>();
+        }
+
+        private void OnEnable()
+        {
+            worldSystem.OnBlockBroken += HandleCellChanged;
+            worldSystem.OnBlockPlaced += HandleCellChanged;
+            worldSystem.OnWallBroken += HandleCellChanged;
+            worldSystem.OnWallPlaced += HandleCellChanged;
+        }
+
+        private void OnDisable()
+        {
+            worldSystem.OnBlockBroken -= HandleCellChanged;
+            worldSystem.OnBlockPlaced -= HandleCellChanged;
+            worldSystem.OnWallBroken -= HandleCellChanged;
+            worldSystem.OnWallPlaced -= HandleCellChanged;
         }
 
         /// <summary>
@@ -78,6 +95,38 @@ namespace World
             
             texture.SetPixels32(pixels);
             texture.Apply();
+        }
+
+        /// <summary>
+        /// 用於把某一個範圍內的方塊更新光照
+        /// </summary>
+        /// <param name="rect"> 更新範圍 </param>
+        private void ApplyRect(RectInt rect)
+        {
+            var levels = lightCalculator.Levels;
+            var width = texture.width;
+            
+            for (var y = rect.yMin; y < rect.yMax; y++)
+            for (var x = rect.xMin; x < rect.xMax; x++)
+                pixels[y * width + x] = new Color32(0, 0, 0, (byte)(255 - levels[x, y]));
+
+            texture.SetPixels32(pixels);
+            texture.Apply();
+        }
+
+        // ================================
+
+        /// <summary>
+        /// 用於方塊或是牆壁改變時，就更新計算附近的光照
+        /// </summary>
+        /// <param name="cell"> 有變動的位置 </param>
+        /// <param name="blockConfig"> 格子裡面的資料 </param>
+        private void HandleCellChanged(Vector3Int cell, BlockConfig blockConfig)
+        {
+            if (lightCalculator == null) return;
+
+            var rect = lightCalculator.Recalculate((Vector2Int)cell);
+            ApplyRect(rect);
         }
     }
 }

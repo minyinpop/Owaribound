@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using World.Data;
@@ -52,6 +51,65 @@ namespace World.Light
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="changed"></param>
+        /// <returns></returns>
+        public RectInt Recalculate(Vector2Int changed)
+        {
+            var radius = maxLight / airFalloff + 1;
+            
+            #region 往下找陽光光照住可能延伸到的最低點
+                var bottom = changed.y;
+                while (bottom - 1 >= 0 && IsOpenSky(changed.x, bottom - 1))
+                    bottom--;
+            #endregion
+
+            var xMin = Mathf.Max(0, changed.x - radius);
+            var xMax = Mathf.Min(data.Width - 1, changed.x + radius);
+            var yMin = Mathf.Max(0, bottom - radius);
+            var yMax = Mathf.Min(data.Height - 1, changed.y + radius);
+            
+            #region 清空範圍內的亮度
+                for (var x = xMin; x <= xMax; x++)
+                for (var y = yMin; y <= yMax; y++)
+                    Levels[x, y] = 0;
+
+                queue.Clear();
+            #endregion
+            
+            #region 範圍內的露天格子重新照上陽光
+                for (var x = xMin; x <= xMax; x++)
+                for (var y = data.Height - 1; y >= yMin; y--)
+                {
+                    if (!IsOpenSky(x, y)) break;
+                    if (y > yMax) continue;
+
+                    Levels[x, y] = maxLight;
+                    queue.Enqueue(new Vector2Int(x, y));
+                }
+            #endregion
+            
+            #region 外圍一圈的光當作外面流進來的來源
+                for (var x = xMin - 1; x <= xMax + 1; x++)
+                {
+                    EnqueueIfLit(x, yMin - 1);
+                    EnqueueIfLit(x, yMax + 1);
+                }
+                
+                for (var y = xMin - 1; y <= xMax + 1; y++)
+                {
+                    EnqueueIfLit(xMin - 1, y);
+                    EnqueueIfLit(xMax + 1, y);
+                }
+            #endregion
+
+            Spread();
+
+            return new RectInt(xMin, yMin, xMax - xMin + 1, yMax - yMin + 1);
+        }
+
+        /// <summary>
         /// 用於判斷這一格是否為露天（沒有方塊與背景牆）
         /// </summary>
         /// <param name="x"></param>
@@ -96,6 +154,19 @@ namespace World.Light
             if (next <= Levels[x, y]) return;
 
             Levels[x, y] = next;
+            queue.Enqueue(new Vector2Int(x, y));
+        }
+
+        /// <summary>
+        /// 如果這格有亮度，就加入倒擴散光亮的佇列
+        /// </summary>
+        /// <param name="x"> 要被判斷的格子的 X </param>
+        /// <param name="y"> 要被判斷的格子的 Y </param>
+        private void EnqueueIfLit(int x, int y)
+        {
+            if (!data.InBounds(x, y)) return;
+            if (Levels[x, y] == 0) return;
+            
             queue.Enqueue(new Vector2Int(x, y));
         }
     }

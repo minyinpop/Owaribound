@@ -1325,7 +1325,7 @@ MonoBehaviour:
   overlay: {fileID: 1564648583}
   maxLight: 255
   airFalloff: 12
-  solidFalloff: 48
+  solidFalloff: 85
 --- !u!1001 &340264596
 PrefabInstance:
   m_ObjectHideFlags: 0
