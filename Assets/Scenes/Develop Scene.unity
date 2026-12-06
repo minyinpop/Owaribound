@@ -1304,8 +1304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.WorldObjectSystem
   viewPrefab: {fileID: -5362736385410860075, guid: b52f52268d186ce4f88499ac8958b69c, type: 3}
   configs:
-  - {fileID: 11400000, guid: 3a4332ab531eaee44aef11f9f831aa5e, type: 2}
-  - {fileID: 11400000, guid: 192fb8911d822a546aef657729422971, type: 2}
+  - {fileID: 11400000, guid: 000d61fb3186ebe42b06b78f30f01470, type: 2}
   blockingLayer:
     serializedVersion: 2
     m_Bits: 1536
