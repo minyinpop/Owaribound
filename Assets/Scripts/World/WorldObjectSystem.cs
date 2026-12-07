@@ -147,9 +147,11 @@ namespace World
         /// <returns> 返回是否需要支撐 </returns>
         private bool HasSupport(Vector2Int origin, WorldObjectConfig config)
         {
-            if (!config.CanPlaceOnGround && !config.CanAttachToWall) return true;
-            if (config.CanPlaceOnGround && HasGround(origin, config.Size)) return true;
-            if (config.CanAttachToWall && HasWall(origin, config.Size)) return true;
+            var placement = config.PlacementProfile;
+            if (!placement) return true;
+            if (!placement.CanPlaceOnGround && !placement.CanAttachToWall) return true;
+            if (placement.CanPlaceOnGround && HasGround(origin, config.Size)) return true;
+            if (placement.CanAttachToWall && HasWall(origin, config.Size)) return true;
             return false;
         }
 
@@ -205,8 +207,8 @@ namespace World
             foreach (var cell in GetCells(data.origin, config.Size))
                 cellToOrigin[cell] = data.origin;
             
-            if (config.EmitsLight)
-                worldSystem.WorldLightSystem.AddSource(data.origin + config.LightOffset, config.LightColor);
+            if (config.LightProfile.EmitsLight)
+                worldSystem.WorldLightSystem.AddSource(data.origin + config.LightProfile.LightOffset, config.LightProfile.LightColor);
         }
 
         /// <summary>
@@ -253,8 +255,8 @@ namespace World
             #endregion
             
             #region 移除光源
-                if (config.EmitsLight)
-                    worldSystem.WorldLightSystem.RemoveSource(origin + config.LightOffset);
+                if (config.LightProfile.EmitsLight)
+                    worldSystem.WorldLightSystem.RemoveSource(origin + config.LightProfile.LightOffset);
             #endregion
         }
 
