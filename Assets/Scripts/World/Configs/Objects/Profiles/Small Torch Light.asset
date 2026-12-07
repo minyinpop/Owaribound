@@ -16,4 +16,4 @@ MonoBehaviour:
   lightColor:
     serializedVersion: 2
     rgba: 4281890996
-  glowScale: 1
+  glowScale: 15
