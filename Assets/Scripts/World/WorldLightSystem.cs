@@ -74,6 +74,8 @@ namespace World
                     area = hasArea ? Union(area, rect) : rect;
                     hasArea = true;
                 }
+                
+                ApplyRect(area);
             #endregion
         }
 
