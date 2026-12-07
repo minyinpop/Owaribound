@@ -65,6 +65,9 @@ TagManager:
   - name: Item Drop
     uniqueID: 3644154113
     locked: 0
+  - name: Placement Preview
+    uniqueID: 1934960067
+    locked: 0
   - name: Mining Cursor
     uniqueID: 155303367
     locked: 0
