@@ -68,6 +68,9 @@ TagManager:
   - name: Light
     uniqueID: 90050081
     locked: 0
+  - name: Light Glow
+    uniqueID: 892897621
+    locked: 0
   - name: Placement Preview
     uniqueID: 1934960067
     locked: 0

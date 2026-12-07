@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Torch
   m_EditorClassIdentifier: Assembly-CSharp::Item.Configs.ItemConfig
   displayName: "\u706B\u628A"
-  icon: {fileID: 21300000, guid: a3a6e0fa6e9e7a04d9d194400c840393, type: 3}
+  icon: {fileID: -8553596595128423742, guid: a3a6e0fa6e9e7a04d9d194400c840393, type: 3}
   maxStack: 64
   placeBlock: {fileID: 0}
   placeObject: {fileID: 11400000, guid: a60def7e84c91c241b9fb55d6d72b101, type: 2}

@@ -12,14 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7e6825e0a4d96ad3c3038599a2aff, type: 3}
   m_Name: Small Torch
   m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Objects.WorldObjectConfig
-  sprite: {fileID: 21300000, guid: d1bf32f19a2670746b7bd071b3513bd4, type: 3}
+  sprite: {fileID: -4601660939844923063, guid: d1bf32f19a2670746b7bd071b3513bd4, type: 3}
   size: {x: 1, y: 1}
-  canPlaceOnGround: 1
-  canAttachToWall: 1
   miningTime: 0.5
   dropItem: {fileID: 11400000, guid: 9cf6fcfdd4e033842ac26ec1441aff61, type: 2}
+  placementProfile: {fileID: 11400000, guid: ec3076dcd1684974eb593bd5591a2a27, type: 2}
+  lightProfile: {fileID: 11400000, guid: b1b0da89edc7f24408060cb8f20a6b20, type: 2}
+  animationProfile: {fileID: 11400000, guid: cd9438f22359feb41819f04081a97a31, type: 2}
   station: {fileID: 0}
-  lightColor:
-    serializedVersion: 2
-    rgba: 4281890996
-  lightOffset: {x: 0, y: 0}
