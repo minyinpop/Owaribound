@@ -10,28 +10,6 @@ namespace World.Object
         [field: SerializeField] private BoxCollider2D col;
         
         // ================================
-        
-        [field: Header("光暈組件")]
-        [field: SerializeField] private SpriteRenderer glowRenderer;
-        
-        // ================================
-        
-        [field: Header("閃爍設定")]
-        [field: Tooltip("光暈的閃爍速度")]
-        [field: SerializeField] private float flickerSpeed = 6;
-        
-        [field: Tooltip("光暈透明度的變化幅度")]
-        [field: Range(0, 1)]
-        [field: SerializeField] private float flickerAlpha = .3f;
-        
-        [field: Tooltip("光暈大小的變化幅度")]
-        [field: Range(0, 1)]
-        [field: SerializeField] private float flickerScale = .08f;
-        
-        [field: Tooltip("光暈的基本透明度")]
-        [field: SerializeField] private float glowAlpha = .5f;
-        
-        // ================================
 
         public Vector2Int Origin { get; private set; }
         public WorldObjectConfig Config { get; private set; }
@@ -55,19 +33,6 @@ namespace World.Object
                 {
                     var index = (int)(time * frameRate) % frames.Length;
                     spr.sprite = frames[index];
-                }
-            #endregion
-
-            #region 光暈閃爍
-                if (glowRenderer.gameObject.activeSelf)
-                {
-                    var noise = Mathf.PerlinNoise(time * flickerSpeed, timeOffset) * 2 - 1;
-                    
-                    glowRenderer.transform.localScale = Vector3.one * (baseGlowScale * (1 + noise * flickerScale));
-
-                    var color = glowColor;
-                    color.a *= 1 + noise * flickerAlpha;
-                    glowRenderer.color = color;
                 }
             #endregion
         }
@@ -99,25 +64,6 @@ namespace World.Object
 
                 if (frames is { Length: > 0 })
                     spr.sprite = frames[0];
-            #endregion
-
-            #region 光暈
-                if (config.LightProfile)
-                {
-                    glowRenderer.gameObject.SetActive(config.LightProfile.EmitsLight);
-
-                    if (config.LightProfile.EmitsLight)
-                    {
-                        Color color = config.LightProfile.LightColor;
-                        glowColor = new Color(color.r, color.g, color.b, glowAlpha);
-                        baseGlowScale = config.LightProfile.GlowScale;
-                        glowRenderer.transform.localPosition = (Vector2)config.LightProfile.LightOffset + Vector2.one * .5f;
-                    }
-                }
-                else
-                {
-                    glowRenderer.gameObject.SetActive(false);
-                }
             #endregion
         }
     }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using World.Configs.Blocks;
 using World.Light;
@@ -26,10 +27,54 @@ namespace World
         private Color32[] pixels;
         
         // ================================
+        
+        [field: Header("閃爍參數")]
+        [field: Tooltip("每隔幾秒重新計算一次參數")]
+        [field: SerializeField] private float flickerInterval = .1f;
+        
+        [field: Tooltip("最暗會較低多少亮度")]
+        [field: Range(0, 1)]
+        [field: SerializeField] private float flickerStrength = .15f;
+
+        [field: Tooltip("亮度變化的速度")]
+        [field: SerializeField] private float flickerSpeed = 3;
+
+        private readonly Dictionary<Vector2Int, Color32> baseColors = new();
+        private float flickerTimer;
+        
+        // ================================
 
         private void Awake()
         {
             worldSystem = GetComponent<WorldSystem>();
+        }
+
+        private void Update()
+        {
+            if (lightCalculator == null || baseColors.Count == 0) return;
+
+            #region 控制更新率
+                flickerTimer += Time.deltaTime;
+                if (flickerTimer < flickerInterval) return;
+                flickerTimer = 0;
+            #endregion
+
+            #region 調整每個光源的亮度後重新計算
+                var hasArea = false;
+                var area = default(RectInt);
+
+                foreach (var (cell, color) in baseColors)
+                {
+                    var noise = Mathf.PerlinNoise(Time.time * flickerSpeed, cell.x * 7.3f + cell.y * 3.1f);
+                    var factor = 1 - noise * flickerStrength;
+                    
+                    lightCalculator.SetSource(cell, Scale(color, factor));
+                    var rect = lightCalculator.Recalculate(cell);
+
+                    area = hasArea ? Union(area, rect) : rect;
+                    hasArea = true;
+                }
+            #endregion
         }
 
         private void OnEnable()
@@ -72,7 +117,8 @@ namespace World
         public void AddSource(Vector2Int cell, Color32 color)
         {
             if (lightCalculator == null) return;
-            
+
+            baseColors[cell] = color;
             lightCalculator.SetSource(cell, color);
             ApplyRect(lightCalculator.Recalculate(cell));
         }
@@ -85,6 +131,7 @@ namespace World
         {
             if (lightCalculator == null) return;
 
+            baseColors.Remove(cell);
             lightCalculator.RemoveSource(cell);
             ApplyRect(lightCalculator.Recalculate(cell));
         }
@@ -149,6 +196,30 @@ namespace World
 
             texture.SetPixels32(pixels);
             texture.Apply();
+        }
+        
+        /// <summary>
+        /// 用於把顏色依照比例調暗
+        /// </summary>
+        private static Color32 Scale(Color32 color, float factor)
+        {
+            return new Color32(
+                (byte)(color.r * factor),
+                (byte)(color.g * factor),
+                (byte)(color.b * factor),
+                255);
+        }
+
+        /// <summary>
+        /// 用於合併兩者的範圍
+        /// </summary>
+        private RectInt Union(RectInt a, RectInt b)
+        {
+            var xMin = Mathf.Min(a.xMin, b.xMin);
+            var yMin = Mathf.Min(a.yMin, b.yMin);
+            var xMax = Mathf.Max(a.xMax, b.xMax);
+            var yMax = Mathf.Max(a.yMax, b.yMax);
+            return new RectInt(xMin, yMin, xMax - xMin, yMax - yMin);
         }
 
         // ================================
