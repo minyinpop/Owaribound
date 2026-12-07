@@ -207,7 +207,7 @@ namespace World
             foreach (var cell in GetCells(data.origin, config.Size))
                 cellToOrigin[cell] = data.origin;
             
-            if (config.LightProfile.EmitsLight)
+            if (config.LightProfile && config.LightProfile.EmitsLight)
                 worldSystem.WorldLightSystem.AddSource(data.origin + config.LightProfile.LightOffset, config.LightProfile.LightColor);
         }
 
@@ -255,7 +255,7 @@ namespace World
             #endregion
             
             #region 移除光源
-                if (config.LightProfile.EmitsLight)
+                if (config.LightProfile && config.LightProfile.EmitsLight)
                     worldSystem.WorldLightSystem.RemoveSource(origin + config.LightProfile.LightOffset);
             #endregion
         }

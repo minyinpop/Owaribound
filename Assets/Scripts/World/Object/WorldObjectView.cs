@@ -95,21 +95,28 @@ namespace World.Object
                 var animation = config.AnimationProfile;
                 frames = animation ? animation.Frames : null;
                 frameRate = animation ? animation.FrameRate : 0;
-                timeOffset = Random.Range(0, 100);
+                timeOffset = Random.Range(0f, 100f);
 
                 if (frames is { Length: > 0 })
                     spr.sprite = frames[0];
             #endregion
 
             #region 光暈
-                glowRenderer.gameObject.SetActive(config.LightProfile.EmitsLight);
-
-                if (config.LightProfile.EmitsLight)
+                if (config.LightProfile)
                 {
-                    var color = config.LightProfile.LightColor;
-                    glowColor = new Color(color.r, color.g, color.b, glowAlpha);
-                    baseGlowScale = config.LightProfile.GlowScale;
-                    glowRenderer.transform.localPosition = (Vector2)config.LightProfile.LightOffset + Vector2.one * .5f;
+                    glowRenderer.gameObject.SetActive(config.LightProfile.EmitsLight);
+
+                    if (config.LightProfile.EmitsLight)
+                    {
+                        Color color = config.LightProfile.LightColor;
+                        glowColor = new Color(color.r, color.g, color.b, glowAlpha);
+                        baseGlowScale = config.LightProfile.GlowScale;
+                        glowRenderer.transform.localPosition = (Vector2)config.LightProfile.LightOffset + Vector2.one * .5f;
+                    }
+                }
+                else
+                {
+                    glowRenderer.gameObject.SetActive(false);
                 }
             #endregion
         }
