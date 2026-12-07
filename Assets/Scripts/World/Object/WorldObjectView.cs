@@ -11,7 +11,6 @@ namespace World.Object
         
         // ================================
 
-        public Vector2Int Origin { get; private set; }
         public WorldObjectConfig Config { get; private set; }
         
         // ================================
@@ -19,8 +18,6 @@ namespace World.Object
         private Sprite[] frames;
         private float frameRate;
         private float timeOffset;
-        private float baseGlowScale;
-        private Color glowColor;
         
         // ================================
 
@@ -46,7 +43,6 @@ namespace World.Object
         /// <param name="config"> 物件的設定 </param>
         public void Setup(Vector2Int origin, WorldObjectConfig config)
         {
-            Origin = origin;
             Config = config;
             
             transform.position = new Vector3(origin.x, origin.y, 0);
