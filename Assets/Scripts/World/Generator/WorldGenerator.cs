@@ -36,7 +36,10 @@ namespace World.Generator
             
             worldSystem.WorldLightSystem.CalculateAll();
             
-            SpawnPlayer(worldSystem.WorldConfig.Width / 2);
+            var spawnX = worldSystem.WorldConfig.Width / 2;
+            SpawnPlayer(spawnX);
+
+            worldSystem.WorldBackgroundSystem.Build(worldSystem.WorldData.Surface[spawnX]);
         }
     }
 }

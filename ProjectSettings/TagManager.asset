@@ -38,6 +38,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3582552181
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
@@ -64,9 +67,6 @@ TagManager:
     locked: 0
   - name: Item Drop
     uniqueID: 3644154113
-    locked: 0
-  - name: Light Glow
-    uniqueID: 892897621
     locked: 0
   - name: Light
     uniqueID: 90050081

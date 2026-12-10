@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c635680bfc6c4bcba4082b694d6b11c3, type: 3}
+  m_Name: Earth
+  m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Backgrounds.BackgroundConfig
+  layers:
+  - sprite: {fileID: 21300000, guid: 4e960f5ece8cf4645b331f140e47566a, type: 3}
+    parallax: {x: 1, y: 1}
+    offsetY: -24
+    scrollSpeed: 0
+  - sprite: {fileID: 21300000, guid: b27229ab07ef65246a856eb56a88a32f, type: 3}
+    parallax: {x: 0.95, y: 0.95}
+    offsetY: 14
+    scrollSpeed: 0.3
+  - sprite: {fileID: 21300000, guid: a459fdb07d2b6be478a8166c0268834e, type: 3}
+    parallax: {x: 0.9, y: 0.8}
+    offsetY: 2
+    scrollSpeed: 0
+  - sprite: {fileID: 21300000, guid: b2ab949c3a6f1af488bc383f2ed180b8, type: 3}
+    parallax: {x: 0.8, y: 0.7}
+    offsetY: 0
+    scrollSpeed: 0
+  - sprite: {fileID: 21300000, guid: 4f55734342fd2dd47bc510ff87c5b15e, type: 3}
+    parallax: {x: 0.65, y: 0.6}
+    offsetY: -12
+    scrollSpeed: 0

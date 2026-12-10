@@ -1,7 +1,7 @@
 using UnityEngine;
 using World;
 
-namespace Player.Interaction
+namespace Player.Interaction.Placement
 {
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(InventoryController))]
