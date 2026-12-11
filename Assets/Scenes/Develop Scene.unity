@@ -1050,6 +1050,7 @@ MonoBehaviour:
   recipes:
   - {fileID: 11400000, guid: c91996ed88ca70549938db02cc695946, type: 2}
   - {fileID: 11400000, guid: 14d9b1132d04c144b846b88b515fe1bb, type: 2}
+  - {fileID: 11400000, guid: 4c73405c418a28f469000af25c876813, type: 2}
   stationRange: {x: 16, y: 10}
   objectLayer:
     serializedVersion: 2
@@ -1327,6 +1328,7 @@ MonoBehaviour:
   configs:
   - {fileID: 11400000, guid: 000d61fb3186ebe42b06b78f30f01470, type: 2}
   - {fileID: 11400000, guid: a60def7e84c91c241b9fb55d6d72b101, type: 2}
+  - {fileID: 11400000, guid: 524785bd6454dc645946d0ccd37e529b, type: 2}
   blockingLayer:
     serializedVersion: 2
     m_Bits: 1536

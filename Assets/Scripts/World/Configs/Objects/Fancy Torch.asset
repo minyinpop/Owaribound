@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f7e6825e0a4d96ad3c3038599a2aff, type: 3}
+  m_Name: Fancy Torch
+  m_EditorClassIdentifier: Assembly-CSharp::World.Configs.Objects.WorldObjectConfig
+  sprite: {fileID: 6965513974900301840, guid: 28a94137d49f2df4cacc46b86ec27d36, type: 3}
+  size: {x: 1, y: 2}
+  miningTime: 0.5
+  dropItem: {fileID: 11400000, guid: cdee097e2bc75c048a6bb9e887ee5db5, type: 2}
+  placementProfile: {fileID: 11400000, guid: ec3076dcd1684974eb593bd5591a2a27, type: 2}
+  lightProfile: {fileID: 11400000, guid: e1986e930bb40ad4a84706774f535640, type: 2}
+  animationProfile: {fileID: 11400000, guid: c0e1812783f4a654cb1ba947c230237a, type: 2}
+  station: {fileID: 0}
