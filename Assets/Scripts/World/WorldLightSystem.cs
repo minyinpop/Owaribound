@@ -44,6 +44,10 @@ namespace World
         
         // ================================
 
+        private static readonly int SunColorID = Shader.PropertyToID("_SunColor");
+        
+        // ================================
+
         private void Awake()
         {
             worldSystem = GetComponent<WorldSystem>();
@@ -138,6 +142,15 @@ namespace World
             ApplyRect(lightCalculator.Recalculate(cell));
         }
 
+        /// <summary>
+        /// 用於設定陽光的顏色與亮度
+        /// </summary>
+        /// <param name="color"> 陽光的顏色 </param>
+        public void SetSunColor(Color color)
+        {
+            overlay.material.SetColor(SunColorID, color);
+        }
+
         // ================================
 
         /// <summary>
@@ -173,7 +186,7 @@ namespace World
             for (var x = 0; x < width; x++)
             {
                 var c = colors[x, y];
-                pixels[y * width + x] = new Color32(c.r, c.g, c.b, 255);
+                pixels[y * width + x] = c;
             }
             
             texture.SetPixels32(pixels);
@@ -193,7 +206,7 @@ namespace World
             for (var x = rect.xMin; x < rect.xMax; x++)
             {
                 var c = colors[x, y];
-                pixels[y * width + x] = new Color32(c.r, c.g, c.b, 255);
+                pixels[y * width + x] = c;
             }
 
             texture.SetPixels32(pixels);

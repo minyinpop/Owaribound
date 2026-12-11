@@ -3,6 +3,7 @@ Shader "Owaribound/Light Multiply"
     Properties
     {
         _MainTex ("Light Map", 2D) = "white" {}
+        _SunColor ("Sun Color", Color) = (1, 1, 1, 1)   // ✅
     }
 
     SubShader
@@ -39,6 +40,7 @@ Shader "Owaribound/Light Multiply"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+            half4 _SunColor;
 
             Varyings vert(Attributes input)
             {
@@ -50,7 +52,9 @@ Shader "Owaribound/Light Multiply"
 
             half4 frag(Varyings input) : SV_Target
             {
-                return SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half4 map = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half3 light = max(map.a * _SunColor.rgb, map.rgb);
+                return half4(light, 1);
             }
             ENDHLSL
         }

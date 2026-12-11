@@ -44,7 +44,7 @@ namespace World.Light
                 {
                     if (!IsOpenSky(x, y)) break;
 
-                    Colors[x, y] = new Color32(maxLight, maxLight, maxLight, 255);
+                    Colors[x, y] = new Color32(0, 0, 0, maxLight);
                     queue.Enqueue(new Vector2Int(x, y));
                 }
             #endregion
@@ -92,7 +92,7 @@ namespace World.Light
                     if (!IsOpenSky(x, y)) break;
                     if (y > yMax) continue;
 
-                    Colors[x, y] = new Color32(maxLight, maxLight, maxLight, 255);
+                    Colors[x, y] = new Color32(0, 0, 0, maxLight);
                     queue.Enqueue(new Vector2Int(x, y));
                 }
             #endregion
@@ -189,15 +189,16 @@ namespace World.Light
             var r = Fade(from.r, falloff);
             var g = Fade(from.g, falloff);
             var b = Fade(from.b, falloff);
+            var a = Fade(from.a, falloff);
 
             var current = Colors[x, y];
-            if (r <= current.r && g <= current.g && b <= current.b) return;
-
+            if (r <= current.r && g <= current.g && b <= current.b && a <= current.a) return;
+            
             Colors[x, y] = new Color32(
                 (byte)Mathf.Max(r, current.r),
                 (byte)Mathf.Max(g, current.g),
                 (byte)Mathf.Max(b, current.b),
-                255);
+                (byte)Mathf.Max(a, current.a));
             queue.Enqueue(new Vector2Int(x, y));
         }
 
@@ -211,7 +212,7 @@ namespace World.Light
             if (!data.InBounds(x, y)) return;
             
             var c = Colors[x, y];
-            if (c is { r: 0, g: 0, b: 0 }) return;
+            if (c is { r: 0, g: 0, b: 0, a: 0 }) return;
             
             queue.Enqueue(new Vector2Int(x, y));
         }
@@ -239,7 +240,7 @@ namespace World.Light
                 (byte)Mathf.Max(color.r, current.r),
                 (byte)Mathf.Max(color.g, current.g),
                 (byte)Mathf.Max(color.b, current.b),
-                255);
+                current.a);
             queue.Enqueue(cell);
         }
     }
