@@ -31,5 +31,5 @@ MonoBehaviour:
     scrollSpeed: 0
   - sprite: {fileID: 21300000, guid: 4f55734342fd2dd47bc510ff87c5b15e, type: 3}
     parallax: {x: 0.65, y: 0.6}
-    offsetY: -12
+    offsetY: -37
     scrollSpeed: 0
