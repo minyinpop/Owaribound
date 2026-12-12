@@ -3,7 +3,7 @@ Shader "Owaribound/Light Multiply"
     Properties
     {
         _MainTex ("Light Map", 2D) = "white" {}
-        _SunColor ("Sun Color", Color) = (1, 1, 1, 1)   // ✅
+        _SunColor ("Sun Color", Color) = (1, 1, 1, 1)
     }
 
     SubShader

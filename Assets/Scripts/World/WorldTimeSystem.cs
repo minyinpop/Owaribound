@@ -15,7 +15,7 @@ namespace World
                                 public float TimeOfDay => timeOfDay;
         
         [field: Header("天色")]
-        [field: Tooltip("")]
+        [field: Tooltip("一天之中太陽光的變化")]
         [field: SerializeField] private Gradient sunGradient = CreateDefaultGradient();
                                 public Color SunColor => sunGradient.Evaluate(timeOfDay);
         
