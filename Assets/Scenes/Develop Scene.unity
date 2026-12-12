@@ -1382,7 +1382,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63073a1ad4394082839a17a54da6a269, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.WorldTimeSystem
-  dayLength: 30
+  dayLength: 1440
   timeOfDay: 0.3
   sunGradient:
     serializedVersion: 2
