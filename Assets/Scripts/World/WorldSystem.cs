@@ -16,6 +16,7 @@ namespace World
     [RequireComponent(typeof(WorldObjectSystem))]
     [RequireComponent(typeof(WorldLightSystem))]
     [RequireComponent(typeof(WorldBackgroundSystem))]
+    [RequireComponent(typeof(WorldTimeSystem))]
     public sealed class WorldSystem : MonoBehaviour
     {
         [field: Header("自身系統")]
@@ -39,6 +40,9 @@ namespace World
                                 
         [field: SerializeField] private WorldBackgroundSystem worldBackgroundSystem;
                                 public WorldBackgroundSystem WorldBackgroundSystem => worldBackgroundSystem;
+                                
+        [field: SerializeField] private WorldTimeSystem worldTimeSystem;
+                                public WorldTimeSystem WorldTimeSystem => worldTimeSystem;
 
         // ================================
         

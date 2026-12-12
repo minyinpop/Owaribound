@@ -1201,6 +1201,7 @@ GameObject:
   - component: {fileID: 288021481}
   - component: {fileID: 288021482}
   - component: {fileID: 288021483}
+  - component: {fileID: 288021484}
   m_Layer: 0
   m_Name: World System
   m_TagString: Untagged
@@ -1266,6 +1267,7 @@ MonoBehaviour:
   worldObjectSystem: {fileID: 288021481}
   worldLightSystem: {fileID: 288021482}
   worldBackgroundSystem: {fileID: 288021483}
+  worldTimeSystem: {fileID: 288021484}
   worldConfig: {fileID: 11400000, guid: 4011c272991e825418fbedc62123b75d, type: 2}
   blockTilemap: {fileID: 1714780757}
   wallTilemap: {fileID: 72005180}
@@ -1365,6 +1367,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.WorldBackgroundSystem
   targetCamera: {fileID: 519420031}
   defaultConfig: {fileID: 11400000, guid: 6cbdb2ceb67e1c448a9ec68a0d898f66, type: 2}
+--- !u!114 &288021484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288021473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63073a1ad4394082839a17a54da6a269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World.WorldTimeSystem
+  dayLength: 30
+  timeOfDay: 0.3
+  sunGradient:
+    serializedVersion: 2
+    key0: {r: 0.15, g: 0.17, b: 0.3, a: 1}
+    key1: {r: 0.15, g: 0.17, b: 0.3, a: 1}
+    key2: {r: 1, g: 0.6, b: 0.35, a: 0}
+    key3: {r: 1, g: 1, b: 1, a: 0}
+    key4: {r: 1, g: 1, b: 1, a: 0}
+    key5: {r: 1, g: 0.45, b: 0.3, a: 0}
+    key6: {r: 0.15, g: 0.17, b: 0.3, a: 0}
+    key7: {r: 0.15, g: 0.17, b: 0.3, a: 0}
+    ctime0: 0
+    ctime1: 11796
+    ctime2: 15073
+    ctime3: 19661
+    ctime4: 45875
+    ctime5: 50462
+    ctime6: 53739
+    ctime7: 65535
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 8
+    m_NumAlphaKeys: 2
+  paused: 0
 --- !u!1001 &340264596
 PrefabInstance:
   m_ObjectHideFlags: 0
