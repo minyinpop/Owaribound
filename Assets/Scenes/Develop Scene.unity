@@ -1367,6 +1367,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.WorldBackgroundSystem
   targetCamera: {fileID: 519420031}
   defaultConfig: {fileID: 11400000, guid: 6cbdb2ceb67e1c448a9ec68a0d898f66, type: 2}
+  skyConfig: {fileID: 11400000, guid: 63b607d3c42b5684a979e40b2ab1e608, type: 2}
+  skyMaterial: {fileID: 2100000, guid: 10b0133c409e4fd4ead30ce5e83b063a, type: 2}
+  backgroundSortingLayer: Background
 --- !u!114 &288021484
 MonoBehaviour:
   m_ObjectHideFlags: 0

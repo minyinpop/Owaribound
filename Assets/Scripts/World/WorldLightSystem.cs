@@ -45,6 +45,7 @@ namespace World
         // ================================
 
         private static readonly int SunColorID = Shader.PropertyToID("_SunColor");
+        private static readonly int SkyBoostID = Shader.PropertyToID("_SkyBoost");
         
         // ================================
 
@@ -149,6 +150,13 @@ namespace World
         public void SetSunColor(Color color)
         {
             overlay.material.SetColor(SunColorID, color);
+
+            var linear = color.linear;
+            Shader.SetGlobalVector(SkyBoostID, new Vector4(
+                1 / Mathf.Max(linear.r, .001f),
+                1 / Mathf.Max(linear.g, .001f),
+                1 / Mathf.Max(linear.b, .001f),
+                1));
         }
 
         // ================================
