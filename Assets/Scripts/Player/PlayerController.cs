@@ -1,3 +1,4 @@
+using System;
 using Input;
 using UnityEngine;
 
@@ -55,6 +56,15 @@ namespace Player
         private bool jumpRequested;
         private float leaveGroundTime;
         private float controlLockUntil;
+        private bool wasAirborne;
+        private float fallStartY;
+        
+        // ================================
+
+        /// <summary>
+        /// 用於落地時觸發，參數為下落的高度（格）
+        /// </summary>
+        public event Action<float> OnLanded; 
         
         // ================================
 
@@ -83,20 +93,33 @@ namespace Player
                 }
             #endregion
             
+            #region 落地檢測
+                if (IsAirborne)
+                {
+                    if (!wasAirborne)
+                        fallStartY = transform.position.y;
+
+                    fallStartY = Mathf.Max(fallStartY, transform.position.y);
+                }
+                else if (wasAirborne)
+                {
+                    OnLanded?.Invoke(fallStartY - transform.position.y);
+                }
+
+                wasAirborne = IsAirborne;
+            #endregion
+            
             #region 移動
                 if (!IsControlLocked)
                     rig.linearVelocityX = Input.WalkDir * moveSpeed;
             #endregion
 
             #region 跳躍
-                if (jumpRequested)
-                    if (IsGrounded)
-                        if (!IsAirborne)
-                            if (!IsControlLocked)
-                            {
-                                IsAirborne = true;
-                                rig.linearVelocityY = jumpForce;
-                            }
+                if (jumpRequested && IsGrounded && !IsAirborne && !IsControlLocked)
+                {
+                    IsAirborne = true;
+                    rig.linearVelocityY = jumpForce;
+                }
 
                 jumpRequested = false;
             #endregion
