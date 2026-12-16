@@ -11,16 +11,24 @@ namespace Player
                                 public Rigidbody2D Rig => rig;
         [field: SerializeField] private Animator anima;
                                 public Animator Anima => anima;
+                                
+        // ================================
         
         [field: Header("其它組件")]
         [field: SerializeField] private InputHandler input;
                                 public InputHandler Input => input;
         
+        // ================================
+        
         [field: Header("移動設定")]
         [field: SerializeField] private float moveSpeed = 5;
         
+        // ================================
+        
         [field: Header("跳躍設定")]
         [field: SerializeField] private float jumpForce = 5;
+        
+        // ================================
         
         [field: Header("地板偵測設定")]
         [field: SerializeField] private Vector2 offset = new(0, .1f);
@@ -29,16 +37,26 @@ namespace Player
         [field: SerializeField] private LayerMask layerMask;
         [field: SerializeField] private float leaveGroundDelay = .08f;
         
+        // ================================
+        
         [field: Header("身體設定")]
         [field: Tooltip("身體中心相對於腳底的高度（格）")]
         [field: SerializeField] private float bodyCenterHeight = 2;
                                 public Vector3 BodyCenter => transform.position + Vector3.up * bodyCenterHeight;
+                                
+        // ================================
         
         public bool IsGrounded { get; private set; }
         public bool IsAirborne { get; private set; }
+        public bool IsControlLocked => Time.time < controlLockUntil;
+        
+        // ================================
 
         private bool jumpRequested;
         private float leaveGroundTime;
+        private float controlLockUntil;
+        
+        // ================================
 
         private void OnEnable()
         {
@@ -66,15 +84,19 @@ namespace Player
             #endregion
             
             #region 移動
-                rig.linearVelocityX = Input.WalkDir * moveSpeed;
+                if (!IsControlLocked)
+                    rig.linearVelocityX = Input.WalkDir * moveSpeed;
             #endregion
 
             #region 跳躍
-                if (jumpRequested && IsGrounded && !IsAirborne)
-                {
-                    IsAirborne = true;
-                    rig.linearVelocityY = jumpForce;
-                }
+                if (jumpRequested)
+                    if (IsGrounded)
+                        if (!IsAirborne)
+                            if (!IsControlLocked)
+                            {
+                                IsAirborne = true;
+                                rig.linearVelocityY = jumpForce;
+                            }
 
                 jumpRequested = false;
             #endregion
@@ -84,7 +106,24 @@ namespace Player
         {
             Input.OnJumpPerformed -= RequestJump;
         }
+        
+        // ================================
 
+        /// <summary>
+        /// 用於讓玩家暫時失去控制（秒）
+        /// </summary>
+        /// <returns></returns>
+        public void LockControl(float duration)
+        {
+            controlLockUntil = Mathf.Max(controlLockUntil, Time.time + duration);
+        }
+
+        // ================================
+
+        /// <summary>
+        /// 用於觸發跳躍
+        /// </summary>
+        /// <returns></returns>
         private void RequestJump()
         {
             jumpRequested = true;

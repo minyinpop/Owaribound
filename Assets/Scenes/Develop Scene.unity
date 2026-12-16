@@ -743,6 +743,7 @@ GameObject:
   - component: {fileID: 238488001}
   - component: {fileID: 238488002}
   - component: {fileID: 238488003}
+  - component: {fileID: 238488004}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -1087,6 +1088,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Health
   maxHealth: 100
   invincibleDuration: 0.67
+--- !u!114 &238488004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238487988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35483bc5173a4ef7a5428993b484806a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerHurtController
+  knockbackUp: 6
+  controlLockDuration: 0.25
+  renderers:
+  - {fileID: 238487990}
+  blinkInterval: 0.08
+  blinkAlpha: 0.3
 --- !u!1001 &285955298
 PrefabInstance:
   m_ObjectHideFlags: 0
