@@ -1,5 +1,4 @@
 using Item.Configs;
-using UnityEngine.Serialization;
 
 namespace Inventory.Data
 {
