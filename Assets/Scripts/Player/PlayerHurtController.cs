@@ -50,6 +50,9 @@ namespace Player
         private void OnDisable()
         {
             health.OnDamaged -= HandleDamaged;
+            
+            if (blinkRoutine != null)
+                StopCoroutine(blinkRoutine);
         }
         
         // ================================
@@ -61,6 +64,11 @@ namespace Player
         private void HandleDamaged(DamageInfo info)
         {
             ApplyKnockback(info);
+
+            if (blinkRoutine != null)
+                StopCoroutine(blinkRoutine);
+            
+            blinkRoutine = StartCoroutine(Blink());
         }
 
         /// <summary>
