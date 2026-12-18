@@ -203,6 +203,8 @@ namespace Player
                 dropSystem.Spawn(slot.item, slot.count, position);
                 InventorySystem.TryRemoveAt(i, slot.count);
             }
+            
+            SetOpen(false);
         }
 
         // ================================

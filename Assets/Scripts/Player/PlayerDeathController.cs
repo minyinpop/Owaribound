@@ -15,17 +15,17 @@ namespace Player
         
         // ================================
 
-        [field: Header("")]
+        [field: Header("重生設定")]
         [field: Tooltip("死亡幾秒後重生")]
         [field: SerializeField] private float respawnDelay = 5;
         
         // ================================
         
-        [field: Header("")]
-        [field: Tooltip("")]
+        [field: Header("死亡時關閉")]
+        [field: Tooltip("死亡時停用的腳本")]
         [field: SerializeField] private Behaviour[] disableOnDeath;
         
-        [field: Tooltip("")]
+        [field: Tooltip("死亡時要隱藏的圖片")]
         [field: SerializeField] private SpriteRenderer[] renderers;
         
         // ================================
