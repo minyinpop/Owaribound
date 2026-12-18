@@ -57,6 +57,8 @@ namespace Player
         // ================================
         
         public event Action OnHeldChanged;
+        
+        // ================================
 
         private void Awake()
         {
@@ -88,28 +90,8 @@ namespace Player
             playerController.Input.OnMouseScrolled -= Scroll;
             playerController.Input.OnInventoryToggled -= ToggleOpen;
         }
-
-        /// <summary>
-        /// 處理點擊數字鍵時，選擇格子的邏輯
-        /// </summary>
-        /// <param name="index"> 格子的索引 </param>
-        public void Select(int index)
-        {
-            if (index < 0) return;
-            if (index >= HotbarSize) return;
-            if (index == SelectedIndex) return;
-            SelectedIndex = index;
-            OnSelectedChanged?.Invoke(SelectedIndex);
-        }
-
-        /// <summary>
-        /// 處裡滾動滾輪時，選擇格子的邏輯
-        /// </summary>
-        /// <param name="direction"> 滾動的方向 </param>
-        private void Scroll(int direction)
-        {
-            Select((SelectedIndex + direction + HotbarSize) % HotbarSize);
-        }
+        
+        // ================================
 
         /// <summary>
         /// 設置背包面板的開啟與關閉
@@ -126,13 +108,6 @@ namespace Player
             OnOpenChanged?.Invoke(open);
         }
 
-        /// <summary>
-        /// 觸發背包的開啟與關閉（反轉）
-        /// </summary>
-        private void ToggleOpen()
-        {
-            SetOpen(!IsOpen);
-        }
 
         /// <summary>
         /// 處理點擊格子後的事件
@@ -196,6 +171,41 @@ namespace Player
             if (!IsHolding) return true;
             return heldSlot.item == item && heldSlot.count + count <= item.MaxStack;
         }
+        
+        /// <summary>
+        /// 當手上有物品並右鍵格子的時候，就會觸發這個方法
+        /// </summary>
+        /// <param name="index"> 格子的索引 </param>
+        public void RightClickSlot(int index)
+        {
+            InventorySystem.RightClickSlot(index, ref heldSlot);
+            OnHeldChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// 用於掉落身上的所有物品
+        /// </summary>
+        /// <param name="position"> 掉落的位置 </param>
+        public void DropAll(Vector3 position)
+        {
+            if (IsHolding)
+            {
+                dropSystem.Spawn(heldSlot.item, heldSlot.count, position);
+                heldSlot = ItemSlotData.Empty;
+                OnHeldChanged?.Invoke();
+            }
+
+            for (var i = 0; i < InventorySystem.Size; i++)
+            {
+                var slot = InventorySystem[i];
+                if (slot.IsEmpty) continue;
+
+                dropSystem.Spawn(slot.item, slot.count, position);
+                InventorySystem.TryRemoveAt(i, slot.count);
+            }
+        }
+
+        // ================================
 
         /// <summary>
         /// 丟去物品到地上
@@ -212,14 +222,36 @@ namespace Player
             drop.SetPickupDelay(throwPickupDelay);
         }
         
+        // ================================
+        
         /// <summary>
-        /// 當手上有物品並右鍵格子的時候，就會觸發這個方法
+        /// 處理點擊數字鍵時，選擇格子的邏輯
         /// </summary>
         /// <param name="index"> 格子的索引 </param>
-        public void RightClickSlot(int index)
+        public void Select(int index)
         {
-            InventorySystem.RightClickSlot(index, ref heldSlot);
-            OnHeldChanged?.Invoke();
+            if (index < 0) return;
+            if (index >= HotbarSize) return;
+            if (index == SelectedIndex) return;
+            SelectedIndex = index;
+            OnSelectedChanged?.Invoke(SelectedIndex);
+        }
+
+        /// <summary>
+        /// 處裡滾動滾輪時，選擇格子的邏輯
+        /// </summary>
+        /// <param name="direction"> 滾動的方向 </param>
+        private void Scroll(int direction)
+        {
+            Select((SelectedIndex + direction + HotbarSize) % HotbarSize);
+        }
+        
+        /// <summary>
+        /// 觸發背包的開啟與關閉（反轉）
+        /// </summary>
+        private void ToggleOpen()
+        {
+            SetOpen(!IsOpen);
         }
     }
 }

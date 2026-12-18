@@ -10,6 +10,7 @@ namespace World.Generator
             var cell = new Vector3Int(x, worldSystem.WorldData.Surface[x], 0);
             var pos = worldSystem.BlockTilemap.CellToWorld(cell) + new Vector3(worldSystem.BlockTilemap.cellSize.x / 2f, 0, 0);
 
+            worldSystem.SpawnPoint = pos;
             worldSystem.Player.position = pos;
         }
     }

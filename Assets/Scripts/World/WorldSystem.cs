@@ -70,6 +70,8 @@ namespace World
         [field: SerializeField] private Transform player;
                                 public Transform Player => player;
         
+        public Vector3 SpawnPoint { get; set; }
+        
         // ================================
                                 
         [field: Header("方塊裂痕設定")]

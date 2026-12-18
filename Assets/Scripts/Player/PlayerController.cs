@@ -141,6 +141,22 @@ namespace Player
             controlLockUntil = Mathf.Max(controlLockUntil, Time.time + duration);
         }
 
+        /// <summary>
+        /// 用於重生時，清除所有移動與空中狀態
+        /// </summary>
+        public void ResetMotion()
+        {
+            rig.linearVelocity = Vector2.zero;
+
+            IsAirborne = false;
+            wasAirborne = false;
+            leaveGroundTime = 0;
+            fallStartY = transform.position.y;
+
+            controlLockUntil = 0;
+            jumpRequested = false;
+        }
+
         // ================================
 
         /// <summary>

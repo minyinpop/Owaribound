@@ -745,6 +745,7 @@ GameObject:
   - component: {fileID: 238488003}
   - component: {fileID: 238488004}
   - component: {fileID: 238488005}
+  - component: {fileID: 238488006}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -1121,6 +1122,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerFallDamageController
   safeFallHeight: 20
   damagePerCell: 5
+--- !u!114 &238488006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238487988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbcb7046334a4c14b8489f1c44276185, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerDeathController
+  worldSystem: {fileID: 288021478}
+  respawnDelay: 5
+  disableOnDeath:
+  - {fileID: 238487995}
+  - {fileID: 238487997}
+  - {fileID: 238487998}
+  - {fileID: 238488000}
+  - {fileID: 238487999}
+  - {fileID: 238488001}
+  - {fileID: 238488002}
+  renderers:
+  - {fileID: 238487990}
 --- !u!1001 &285955298
 PrefabInstance:
   m_ObjectHideFlags: 0
