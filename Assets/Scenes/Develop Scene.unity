@@ -746,6 +746,7 @@ GameObject:
   - component: {fileID: 238488004}
   - component: {fileID: 238488005}
   - component: {fileID: 238488006}
+  - component: {fileID: 238488007}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -1146,6 +1147,20 @@ MonoBehaviour:
   - {fileID: 238488002}
   renderers:
   - {fileID: 238487990}
+--- !u!114 &238488007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238487988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2cffa534a534364b64da5f1ce7844a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.HealthRegen
+  regenPerSecond: 2
+  regenDelay: 5
 --- !u!1001 &285955298
 PrefabInstance:
   m_ObjectHideFlags: 0
