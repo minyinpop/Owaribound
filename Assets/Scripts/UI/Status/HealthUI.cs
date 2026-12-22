@@ -71,6 +71,8 @@ namespace UI.Status
                 var heartHealth = health.CurrentHealth - i * healthPerHeart;
                 hearts[i].SetFill((float)heartHealth / healthPerHeart);
             }
+
+            healthText.text = $"{health.CurrentHealth} / {health.MaxHealth}";
         }
 
         /// <summary>
